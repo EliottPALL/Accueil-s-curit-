@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Accueil Sécurité — Guintoli</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#002856;--navy2:#003A7A;--navy3:#00509E;
+  --yellow:#F5C800;--yellow2:#D9AE00;--yellow-pale:#FFFBE6;
+  --white:#FFFFFF;--off:#F2F5FA;--off2:#E5EAF3;
+  --ink:#0A1828;--mid:#3A4F6E;--muted:#7088A8;--border:rgba(0,40,86,0.10);
+  --red:#B83025;--red-bg:rgba(184,48,37,0.07);--red-b:rgba(184,48,37,0.18);
+  --orange:#C86A00;--orange-bg:rgba(200,106,0,0.07);--orange-b:rgba(200,106,0,0.18);
+  --green:#18693A;--green-bg:rgba(24,105,58,0.07);--green-b:rgba(24,105,58,0.18);
+  --r8:8px;--r12:12px;--r16:16px;--r24:24px;
+  --s1:0 1px 4px rgba(0,40,86,0.06);--s2:0 3px 14px rgba(0,40,86,0.10);--s3:0 8px 32px rgba(0,40,86,0.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--off);color:var(--ink);min-height:100vh;overflow-x:hidden}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+
+/* ══════════════════════════════════════
+   LOGO SVG GUINTOLI (fidèle à la réalité)
+══════════════════════════════════════ */
+/* logo via SVG inline */
+
+/* ══════════════════════════════════════
+   SCREEN 1 — WELCOME
+══════════════════════════════════════ */
+#sw{background:var(--navy);position:relative;overflow:hidden;justify-content:space-between}
+.sw-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sw-ell1{position:absolute;width:500px;height:320px;border-radius:50%;border:1px solid rgba(245,200,0,0.10);top:-100px;right:-140px;transform:rotate(-12deg)}
+.sw-ell2{position:absolute;width:320px;height:200px;border-radius:50%;border:1px solid rgba(245,200,0,0.07);bottom:80px;left:-80px;transform:rotate(8deg)}
+.sw-ell3{position:absolute;width:200px;height:130px;border-radius:50%;background:rgba(245,200,0,0.05);top:40%;right:-30px}
+.sw-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.04) 1px,transparent 1px);background-size:28px 28px}
+.sw-stripe{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--yellow)}
+
+.sw-inner{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding:2.5rem 1.75rem 2.5rem}
+.sw-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:auto;padding-bottom:2rem}
+.sw-tag{background:rgba(245,200,0,0.12);border:1px solid rgba(245,200,0,0.22);border-radius:99px;padding:5px 14px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+
+.sw-body{padding-bottom:2.5rem}
+.sw-eyebrow{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--yellow);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sw-eyebrow::before{content:'';width:28px;height:2px;background:var(--yellow);border-radius:2px}
+.sw-h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(3rem,12vw,4.8rem);line-height:.92;color:var(--white);text-transform:uppercase;letter-spacing:-.01em;margin-bottom:1.5rem}
+.sw-h1 em{font-style:normal;color:var(--yellow);display:block}
+.sw-desc{font-size:14px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.75;max-width:340px;margin-bottom:2rem}
+.sw-desc strong{color:rgba(255,255,255,.88);font-weight:500}
+
+.sw-kpis{display:flex;gap:0;margin-bottom:2rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:var(--r12);overflow:hidden}
+.kpi{flex:1;padding:14px 10px;text-align:center;border-right:1px solid rgba(255,255,255,0.06)}
+.kpi:last-child{border-right:none}
+.kpi-n{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:var(--yellow);line-height:1}
+.kpi-l{font-size:10px;color:rgba(255,255,255,.4);margin-top:3px;font-weight:500;letter-spacing:.04em}
+
+.btn-start{display:inline-flex;align-items:center;gap:14px;background:var(--yellow);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:16px;letter-spacing:.07em;text-transform:uppercase;padding:16px 28px 16px 24px;border-radius:99px;border:none;cursor:pointer;box-shadow:0 4px 28px rgba(245,200,0,.28);transition:transform .2s,box-shadow .2s}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 8px 36px rgba(245,200,0,.38)}
+.btn-start .arr{width:34px;height:34px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sw-legal{margin-top:1.25rem;font-size:11px;color:rgba(255,255,255,.3);display:flex;align-items:center;gap:6px}
+
+.sw-foot{position:relative;z-index:1;padding:1.25rem 1.75rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between}
+.sw-foot-txt{font-size:11px;color:rgba(255,255,255,.25);line-height:1.5}
+
+/* ══════════════════════════════════════
+   COMMON HEADER
+══════════════════════════════════════ */
+.pg-hdr{background:var(--navy);padding:1.25rem 1.25rem 1rem;position:relative;flex-shrink:0}
+.pg-hdr::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--yellow)}
+.hdr-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.back-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);color:white;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;flex-shrink:0}
+.back-btn:hover{background:rgba(255,255,255,.18)}
+.hdr-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;text-transform:uppercase;color:white;letter-spacing:.04em;line-height:1.1}
+.hdr-sub{font-size:12px;color:rgba(255,255,255,.45);margin-top:2px}
+
+/* ══════════════════════════════════════
+   SCREEN 2 — THEMES
+══════════════════════════════════════ */
+#st{background:var(--off)}
+.st-body{padding:1.25rem;flex:1}
+.info-box{background:white;border:1px solid var(--border);border-left:4px solid var(--yellow);border-radius:var(--r12);padding:.9rem 1.1rem;margin-bottom:1.25rem;box-shadow:var(--s1)}
+.info-box p{font-size:13px;color:var(--mid);line-height:1.65}
+.info-box strong{color:var(--ink)}
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;padding-left:2px}
+.t-list{display:flex;flex-direction:column;gap:10px}
+
+.t-card{background:white;border:1.5px solid var(--border);border-radius:var(--r16);padding:1.1rem 1.1rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:14px;box-shadow:var(--s1);position:relative;overflow:hidden}
+.t-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc,var(--navy));border-radius:4px 0 0 4px}
+.t-card:hover{border-color:var(--tc,var(--navy));box-shadow:var(--s2);transform:translateX(3px)}
+.t-card[data-k="eau"]{--tc:#0B6AB5}
+.t-card[data-k="inv"]{--tc:#18693A}
+.t-card[data-k="env"]{--tc:#A06800}
+.t-card[data-k="ter"]{--tc:var(--navy)}
+.t-ico{width:52px;height:52px;border-radius:var(--r12);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.t-card[data-k="eau"] .t-ico{background:#EAF4FC}
+.t-card[data-k="inv"] .t-ico{background:#E8F5EE}
+.t-card[data-k="env"] .t-ico{background:#FEF3E0}
+.t-card[data-k="ter"] .t-ico{background:#EAEEf8}
+.t-name{font-weight:700;font-size:14px;color:var(--ink);margin-bottom:3px;line-height:1.3}
+.t-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.t-arr{color:var(--muted);transition:color .2s,transform .2s;flex-shrink:0}
+.t-card:hover .t-arr{color:var(--tc,var(--navy));transform:translateX(4px)}
+
+/* ══════════════════════════════════════
+   SCREEN 3 — ACCUEIL
+══════════════════════════════════════ */
+#sa{background:var(--off)}
+.sa-hdr{background:var(--navy);padding:1.1rem 1.25rem .9rem;flex-shrink:0;position:relative}
+.sa-hdr::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--yellow)}
+.sa-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sa-title{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:900;text-transform:uppercase;color:white;letter-spacing:.03em;flex:1;line-height:1.1}
+.t-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 11px;border-radius:99px;border:1px solid;margin-top:1px;letter-spacing:.03em}
+.prog-wrap{height:6px;background:rgba(255,255,255,.10);border-radius:3px;margin-top:9px;overflow:hidden}
+.prog-bar{height:100%;background:var(--yellow);border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.prog-row{background:var(--navy2);display:flex;justify-content:space-between;padding:5px 1.25rem;font-size:11px;color:rgba(255,255,255,.4);flex-shrink:0}
+
+.sa-body{flex:1;overflow-y:auto;padding:1.1rem}
+
+/* step fade */
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.step-wrap{animation:fadeUp .28s ease}
+
+/* Step banner */
+.step-banner{background:var(--navy);border-radius:var(--r16);padding:1rem 1.1rem;margin-bottom:1.1rem;display:flex;align-items:center;gap:14px}
+.sb-num{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:var(--yellow);line-height:1;flex-shrink:0}
+.sb-txt h4{font-weight:700;font-size:14px;color:white;margin-bottom:3px}
+.sb-txt p{font-size:12px;color:rgba(255,255,255,.45)}
+
+/* Section heading */
+.s-hd{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin:1.1rem 0 .75rem}
+.s-hd::after{content:'';flex:1;height:1px;background:var(--border)}
+.s-hd:first-child{margin-top:0}
+
+/* Info card */
+.i-card{background:white;border:1px solid var(--border);border-radius:var(--r16);overflow:hidden;box-shadow:var(--s1);margin-bottom:.9rem}
+.i-chead{background:var(--navy);color:white;padding:9px 14px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.i-row{display:flex;align-items:flex-start;gap:11px;padding:9px 14px;border-bottom:1px solid var(--border);font-size:13px;color:var(--mid);line-height:1.55}
+.i-row:last-child{border-bottom:none}
+.i-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+
+/* Risk cards */
+.r-card{background:white;border:1px solid var(--border);border-radius:var(--r16);padding:1rem 1.1rem;margin-bottom:.9rem;box-shadow:var(--s1);position:relative;overflow:hidden}
+.r-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+.r-card.danger{border-color:var(--red-b)}.r-card.danger::before{background:var(--red)}
+.r-card.warning{border-color:var(--orange-b)}.r-card.warning::before{background:var(--orange)}
+.r-card.good{border-color:var(--green-b)}.r-card.good::before{background:var(--green)}
+.r-badge{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 9px;border-radius:99px;display:inline-block;margin-bottom:5px}
+.r-card.danger .r-badge{background:var(--red-bg);color:var(--red)}
+.r-card.warning .r-badge{background:var(--orange-bg);color:var(--orange)}
+.r-card.good .r-badge{background:var(--green-bg);color:var(--green)}
+.r-title{font-weight:700;font-size:13px;color:var(--ink);margin-bottom:5px}
+.r-txt{font-size:13px;color:var(--mid);line-height:1.6}
+
+/* Quiz */
+.q-progress{display:flex;align-items:center;gap:8px;margin-bottom:1rem}
+.q-dots{display:flex;gap:5px;flex:1}
+.q-dot{height:4px;flex:1;border-radius:2px;background:var(--off2);transition:background .3s}
+.q-dot.done{background:var(--navy)}
+.q-dot.active{background:var(--yellow)}
+.q-counter{font-size:12px;color:var(--muted);font-weight:600;flex-shrink:0}
+
+.q-card{background:white;border:1px solid var(--border);border-radius:var(--r16);padding:1.2rem;box-shadow:var(--s1);margin-bottom:.9rem}
+.q-case{background:var(--yellow-pale);border:1px solid rgba(245,200,0,.4);border-radius:var(--r8);padding:10px 12px;font-size:12.5px;color:#5A4200;line-height:1.65;margin-bottom:13px;font-style:italic}
+.q-q{font-weight:700;font-size:15px;color:var(--ink);margin-bottom:13px;line-height:1.4}
+.q-opts{display:flex;flex-direction:column;gap:7px}
+.q-opt{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r8);padding:10px 13px;cursor:pointer;font-size:13px;color:var(--ink);transition:all .18s;display:flex;align-items:center;gap:11px}
+.q-opt:hover:not(.locked){border-color:var(--navy3);background:var(--off2)}
+.q-opt.correct{background:#ECF7F1;border-color:var(--green);color:var(--green)}
+.q-opt.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.q-opt.reveal{background:#EFF7F2;border-color:var(--green-b);color:var(--muted)}
+.q-let{width:27px;height:27px;border-radius:50%;flex-shrink:0;background:white;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;transition:all .18s}
+.q-opt.correct .q-let{background:var(--green);border-color:var(--green);color:white}
+.q-opt.wrong .q-let{background:var(--red);border-color:var(--red);color:white}
+.q-fb{margin-top:11px;padding:10px 13px;border-radius:var(--r8);font-size:13px;line-height:1.65;display:none}
+.q-fb.show{display:block}
+.q-fb.ok{background:var(--green-bg);border:1px solid var(--green-b);color:var(--green)}
+.q-fb.ko{background:var(--red-bg);border:1px solid var(--red-b);color:var(--red)}
+
+.q-nav{display:flex;justify-content:flex-end;margin-top:12px}
+.btn-qnext{background:var(--navy);color:white;border:none;border-radius:99px;padding:9px 20px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .15s;display:none}
+.btn-qnext.show{display:flex}
+.btn-qnext:hover{background:var(--navy2)}
+
+/* Score card */
+.score-card{background:var(--navy);border-radius:var(--r16);padding:1.2rem;margin-bottom:.9rem;text-align:center}
+.score-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;text-transform:uppercase;color:white;letter-spacing:.05em;margin-bottom:.75rem}
+.score-ring{width:90px;height:90px;margin:0 auto .75rem;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-big{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--yellow);line-height:1}
+.score-of{font-size:10px;color:rgba(255,255,255,.45)}
+.score-msg{font-size:13px;color:rgba(255,255,255,.7);line-height:1.6}
+
+/* Form */
+.f-card{background:white;border:1px solid var(--border);border-radius:var(--r16);padding:1.2rem;box-shadow:var(--s1);margin-bottom:.9rem}
+.f-head{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--navy);margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.f-head::after{content:'';flex:1;height:3px;background:var(--yellow);border-radius:2px}
+.f-row{margin-bottom:11px}
+.f-lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.f-inp,.f-sel{width:100%;background:var(--off);border:1.5px solid var(--border);border-radius:var(--r8);padding:10px 12px;color:var(--ink);font-family:'Barlow',sans-serif;font-size:14px;font-weight:400;outline:none;transition:border-color .18s,box-shadow .18s;appearance:none}
+.f-inp:focus,.f-sel:focus{border-color:var(--navy3);box-shadow:0 0 0 3px rgba(0,80,158,.08)}
+.chk-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.chk-row:last-child{border-bottom:none}
+.chk-box{width:20px;height:20px;flex-shrink:0;border-radius:5px;border:2px solid var(--border);background:var(--off);display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .15s}
+.chk-box.on{background:var(--navy);border-color:var(--navy)}
+.chk-box.on::after{content:'✓';color:white;font-size:12px;font-weight:700}
+.chk-lbl{font-size:13px;color:var(--mid);line-height:1.6}
+
+/* Success */
+.succ-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem}
+.succ-ring-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
+.succ-icon{width:86px;height:86px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 28px rgba(0,40,86,.22);animation:popIn .5s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.succ-ring{position:absolute;inset:-8px;border-radius:50%;border:3px solid var(--yellow);animation:ringFade .7s .2s ease-out both}
+@keyframes ringFade{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:.6}}
+.succ-h{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;text-transform:uppercase;color:var(--navy);letter-spacing:.03em;margin-bottom:.5rem}
+.succ-p{font-size:14px;color:var(--mid);line-height:1.75;max-width:300px;margin-bottom:1.5rem}
+.succ-id{background:var(--navy);color:var(--yellow);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:.1em;padding:10px 24px;border-radius:99px;margin-bottom:.75rem;display:inline-block}
+.succ-meta{font-size:12px;color:var(--muted);line-height:1.9;margin-bottom:2rem}
+
+/* Nav footer */
+.nav-ft{padding:.9rem 1.25rem;background:white;border-top:1px solid var(--border);position:sticky;bottom:0;box-shadow:0 -4px 16px rgba(0,40,86,.07);flex-shrink:0}
+.btn-nxt{width:100%;background:var(--navy);color:white;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:15px;border-radius:99px;border:none;cursor:pointer;transition:all .18s;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:var(--s1)}
+.btn-nxt:hover{background:var(--navy2);box-shadow:var(--s2);transform:translateY(-1px)}
+.btn-nxt:disabled{background:var(--off2);color:var(--muted);cursor:not-allowed;transform:none;box-shadow:none}
+.btn-nxt .yarr{width:28px;height:28px;background:var(--yellow);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.btn-nxt:disabled .yarr{background:rgba(0,0,0,.08)}
+.nxt-hint{text-align:center;font-size:11px;color:var(--muted);margin-top:7px;min-height:16px}
+
+/* QSE FORM */
+.qse-wrap{background:white;border:1.5px solid var(--border);border-radius:var(--r16);overflow:hidden;box-shadow:var(--s2);margin-bottom:.9rem}
+.qse-hdr{background:var(--navy);padding:.85rem 1.1rem;display:flex;align-items:center;justify-content:space-between}
+.qse-htitle{font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:white}
+.qse-hnum{background:var(--yellow);color:var(--navy);font-size:10px;font-weight:800;padding:2px 10px;border-radius:99px}
+.qse-body{padding:.9rem 1.1rem}
+.qse-sec{margin-bottom:1rem}
+.qse-sec:last-child{margin-bottom:0}
+.qse-slbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;padding-bottom:4px;border-bottom:2px solid var(--yellow)}
+.qse-g2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.qse-g1{display:grid;grid-template-columns:1fr;gap:7px}
+.qse-f{display:flex;flex-direction:column;gap:3px}
+.qse-fl{font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.qse-fi{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r8);padding:7px 10px;font-family:"Barlow",sans-serif;font-size:13px;color:var(--ink);outline:none;width:100%;transition:border-color .15s}
+.qse-fi:focus{border-color:var(--navy3)}
+.qse-ta{resize:vertical;min-height:60px}
+.qse-chk{display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:5px 4px;border-radius:6px}
+.qse-chk:hover{background:var(--off)}
+.qse-chk input[type=checkbox]{width:15px;height:15px;accent-color:var(--navy);flex-shrink:0;margin-top:1px}
+.qse-chk span{font-size:12.5px;color:var(--mid);line-height:1.45}
+.qse-radios{display:flex;gap:6px}
+.qse-r{display:flex;align-items:center;gap:5px;cursor:pointer;padding:5px 9px;border:1.5px solid var(--border);border-radius:99px}
+.qse-r input{accent-color:var(--navy)}
+.qse-r span{font-size:12px;color:var(--mid);font-weight:500}
+.qse-sign-g{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.qse-sign-box{border:1.5px solid var(--border);border-radius:var(--r8);padding:9px}
+.qse-sign-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:5px}
+/* EMAIL */
+.email-box{background:var(--navy);border-radius:var(--r16);padding:1.1rem 1.2rem;margin-bottom:.9rem}
+.email-title{font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:white;margin-bottom:3px;display:flex;align-items:center;gap:8px}
+.email-sub{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:.85rem;line-height:1.5}
+.email-fi{width:100%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:var(--r8);padding:10px 12px;color:white;font-family:"Barlow",sans-serif;font-size:14px;outline:none;transition:border-color .15s}
+.email-fi::placeholder{color:rgba(255,255,255,.35)}
+.email-fi:focus{border-color:var(--yellow)}
+.email-note{font-size:11px;color:rgba(255,255,255,.35);margin-top:7px;line-height:1.5}
+/* PDF MODAL — uses normal flow, no fixed */
+.pdf-modal-bg{display:none;background:rgba(0,0,0,.5);border-radius:var(--r16);margin-bottom:.9rem;padding:1px}
+.pdf-modal-bg.open{display:block}
+.pdf-modal-inner{background:white;border-radius:var(--r16);padding:1.1rem;max-height:60vh;overflow-y:auto}
+.pdf-modal-title{font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:900;text-transform:uppercase;color:var(--navy);margin-bottom:.9rem;display:flex;align-items:center;gap:8px}
+/* ACTION BUTTONS */
+.action-btns{display:flex;flex-direction:column;gap:9px;margin-bottom:.9rem}
+.btn-pdf{width:100%;background:var(--off2);border:1.5px solid var(--border);color:var(--navy);border-radius:99px;padding:13px;font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .18s}
+.btn-pdf:hover{border-color:var(--navy);background:var(--off)}
+.btn-email{width:100%;background:var(--green);color:white;border:none;border-radius:99px;padding:13px;font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .18s}
+.btn-email:hover{filter:brightness(1.1)}
+.send-ok{background:var(--green-bg);border:1px solid var(--green-b);border-radius:var(--r12);padding:.85rem 1rem;font-size:13px;color:var(--green);line-height:1.6;display:none}
+.send-ok.show{display:block}
+
+</style>
+</head>
+<body>
+
+<!-- ══════════ SCREEN 1 — WELCOME ══════════ -->
+<div id="sw" class="screen active">
+  <div class="sw-bg">
+    <div class="sw-ell1"></div><div class="sw-ell2"></div><div class="sw-ell3"></div>
+    <div class="sw-dots"></div>
+  </div>
+  <div class="sw-inner">
+    <div class="sw-top">
+      <!-- LOGO -->
+      <svg width="155" height="40" viewBox="0 0 155 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="40" fill="#002856"/>
+  <polygon points="0,40 22,40 0,18" fill="#F5C800"/>
+  <text x="50" y="28" font-family="Barlow Condensed,Arial,sans-serif" font-weight="800" font-size="24" letter-spacing="2" fill="white" text-anchor="start">GUINTOLI</text>
+</svg>
+      <div class="sw-tag">Sécurité</div>
+    </div>
+
+    <div class="sw-body">
+      <div class="sw-eyebrow">Agence de La Chavanne</div>
+      <h1 class="sw-h1">Accueil<br><em>Sécurité</em>Chantier</h1>
+      <p class="sw-desc">Avant de commencer sur le chantier, suivez cette micro-formation adaptée à votre activité. <strong>Durée estimée : 8 à 12 minutes.</strong></p>
+      <div class="sw-kpis">
+        <div class="kpi"><div class="kpi-n">4</div><div class="kpi-l">Thématiques</div></div>
+        <div class="kpi"><div class="kpi-n">4</div><div class="kpi-l">Étapes</div></div>
+        <div class="kpi"><div class="kpi-n">7+</div><div class="kpi-l">Questions</div></div>
+        <div class="kpi"><div class="kpi-n">L.4141</div><div class="kpi-l">Code travail</div></div>
+      </div>
+      <button class="btn-start" onclick="goTo('st')">
+        Démarrer l'accueil
+        <span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </button>
+      <p class="sw-legal"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Conforme à l'article L.4141-2 du Code du travail</p>
+    </div>
+  </div>
+  <div class="sw-foot">
+    <svg width="130" height="32" viewBox="0 0 155 40" fill="none"><rect width="40" height="40" fill="#002856"/><polygon points="0,40 22,40 0,18" fill="#F5C800"/><text x="50" y="28" font-family="Barlow Condensed,Arial,sans-serif" font-weight="800" font-size="24" letter-spacing="2" fill="white" text-anchor="start">GUINTOLI</text></svg>
+    <div class="sw-foot-txt">Groupe NGE<br>www.guintoli.fr</div>
+  </div>
+  <div class="sw-stripe"></div>
+</div>
+
+<!-- ══════════ SCREEN 2 — THEMES ══════════ -->
+<div id="st" class="screen">
+  <div class="pg-hdr">
+    <div class="hdr-row">
+      <button class="back-btn" onclick="goTo('sw')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+      <svg width="130" height="32" viewBox="0 0 160 40" fill="none"><rect x="0" y="0" width="40" height="40" fill="#002856"/><polygon points="0,40 22,40 0,18" fill="#F5C800"/><text x="50" y="28" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="24" letter-spacing="1.5" fill="white" text-anchor="start">GUINTOLI</text></svg>
+    </div>
+    <div class="hdr-title">Choisir la thématique</div>
+    <div class="hdr-sub">Sélectionnez le type de chantier en cours</div>
+  </div>
+
+  <div class="st-body">
+    <div class="info-box"><p><strong>Conducteur de travaux :</strong> sélectionnez la thématique correspondant au chantier. L'accueil sécurité sera adapté automatiquement avec les risques et consignes spécifiques.</p></div>
+    <div class="sec-lbl">Thématiques disponibles</div>
+    <div class="t-list">
+      <div class="t-card" data-k="eau" onclick="start('eau')">
+        <div class="t-ico">💧</div>
+        <div style="flex:1"><div class="t-name">Travaux proches d'un cours d'eau</div><div class="t-desc">Berges, digues, risques hydrologiques, pollutions, Loi sur l'eau</div></div>
+        <div class="t-arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></div>
+      </div>
+      <div class="t-card" data-k="inv" onclick="start('inv')">
+        <div class="t-ico">🌿</div>
+        <div style="flex:1"><div class="t-name">Traitement d'espèces invasives</div><div class="t-desc">Renouée du Japon, jussie, phytosanitaires, gestion des déchets</div></div>
+        <div class="t-arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></div>
+      </div>
+      <div class="t-card" data-k="env" onclick="start('env')">
+        <div class="t-ico">🌍</div>
+        <div style="flex:1"><div class="t-name">Travaux d'environnement</div><div class="t-desc">Zones humides, milieux naturels sensibles, espèces protégées</div></div>
+        <div class="t-arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></div>
+      </div>
+      <div class="t-card" data-k="ter" onclick="start('ter')">
+        <div class="t-ico">🚜</div>
+        <div style="flex:1"><div class="t-name">Terrassement avec coactivité</div><div class="t-desc">Engins, zones piétonnes, réseaux enterrés, multi-entreprises</div></div>
+        <div class="t-arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SCREEN 3 — ACCUEIL ══════════ -->
+<div id="sa" class="screen">
+  <div class="sa-hdr">
+    <div class="sa-row">
+      <button class="back-btn" onclick="goTo('st')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+      <svg width="130" height="32" viewBox="0 0 160 40" fill="none"><rect x="0" y="0" width="40" height="40" fill="#002856"/><polygon points="0,40 22,40 0,18" fill="#F5C800"/><text x="50" y="28" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="24" letter-spacing="1.5" fill="white" text-anchor="start">GUINTOLI</text></svg>
+    </div>
+    <div class="sa-title" id="sa-title">Accueil Sécurité</div>
+    <div id="t-pill" class="t-pill"></div>
+    <div class="prog-wrap"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+  </div>
+  <div class="prog-row"><span id="prog-lbl">Étape 1 / 4</span><span id="prog-pct">0 %</span></div>
+  <div class="sa-body" id="sa-body"></div>
+  <div class="nav-ft">
+    <button class="btn-nxt" id="btn-nxt" onclick="nextStep()">
+      <span id="nxt-lbl">Étape suivante</span>
+      <span class="yarr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#002856" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+    </button>
+    <div class="nxt-hint" id="nxt-hint"></div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════
+   DATA — 4 thématiques × 4 étapes
+   Étape 3 = quiz 7 questions
+════════════════════════════════════ */
+const D = {
+
+/* ─────────────────── EAU ─────────────────── */
+eau:{
+  name:"Cours d'eau", emoji:"💧", color:"#0B6AB5", pillBg:"rgba(11,106,181,.13)",
+  steps:[
+    /* STEP 1 — RISQUES & EPI */
+    { type:"info", title:"Risques & EPI — Cours d'eau",
+      sections:[
+        { head:"⚠️ Risques majeurs liés aux travaux à proximité d'un cours d'eau", items:[
+          {c:"#B83025", t:"Noyade : berges glissantes, courant fort, crue soudaine sans alerte préalable"},
+          {c:"#B83025", t:"Chute de hauteur : talus instables, berges en surplomb, pentes raides"},
+          {c:"#B83025", t:"Électrocution : présence de câbles et équipements électriques à proximité de l'eau"},
+          {c:"#C86A00", t:"Pollution accidentelle : déversement d'hydrocarbures, laitance béton, huiles hydrauliques"},
+          {c:"#C86A00", t:"Instabilité du sol : affouillement, effondrement de berge, sol gorgé d'eau"},
+          {c:"#C86A00", t:"Risques biologiques : leptospirose (eau contaminée par les rongeurs), tiques"},
+          {c:"#18693A", t:"Réglementation Loi sur l'eau : déclaration/autorisation selon impact, périmètres réglementés"},
+          {c:"#18693A", t:"Espèces protégées aquatiques : interdiction de perturber frayères, zones de reproduction"},
+        ]},
+        { head:"🦺 EPI obligatoires selon la distance à la berge", items:[
+          {c:"#0B6AB5", t:"À moins de 2m de la berge : gilet de sauvetage homologué CE ou harnais avec longe OBLIGATOIRE"},
+          {c:"#0B6AB5", t:"Dans l'eau : combinaison étanche ou waders, gilet de sauvetage, casque si courant fort"},
+          {c:"#0B6AB5", t:"Sur berge : bottes antidérapantes imperméables, casque, gants, lunettes de protection"},
+          {c:"#0B6AB5", t:"Vêtements haute visibilité classe 2 minimum en permanence sur chantier"},
+          {c:"#0B6AB5", t:"Matériel de sauvetage obligatoire sur site : perche, bouée, corde de jet (min. 15m)"},
+        ]},
+        { head:"📋 Consignes générales avant d'intervenir", items:[
+          {c:"#002856", t:"Consulter le bulletin météo et la vigilance crues (vigicrues.gouv.fr) chaque matin"},
+          {c:"#002856", t:"Vérifier les autorisations : déclaration Loi sur l'eau, arrêtés préfectoraux, DIG"},
+          {c:"#002856", t:"Identifier le point de rassemblement et les voies d'évacuation en cas de crue"},
+          {c:"#002856", t:"Vérifier la communication : radio ou téléphone satellite si zone blanche"},
+          {c:"#002856", t:"Ne jamais intervenir seul à proximité directe d'un cours d'eau"},
+        ]}
+      ]
+    },
+    /* STEP 2 — CAS CONCRETS */
+    { type:"risks", title:"Cas concrets — Agence La Chavanne",
+      risks:[
+        {lvl:"danger", badge:"Accident", title:"Glissade en berge — Chantier Isère (2023)", txt:"Un ouvrier a glissé sur une berge humide en pente lors de la mise en place de géotextile. Fracture du poignet et entorse de cheville. Cause principale : chaussures inadaptées (baskets) et absence de ligne de vie. Leçon : EPI adaptés et ligne de vie dès que la pente dépasse 15°."},
+        {lvl:"danger", badge:"Accident", title:"Noyade évitée de justesse — Rhône (2022)", txt:"Suite à une crue soudaine (+40cm en 2h), un opérateur a été pris dans le courant lors de la récupération de matériel. Sauvé in extremis par un collègue avec la corde de jet. Cause : aucune consultation vigicrues le matin. Leçon : vérification vigicrues obligatoire CHAQUE matin."},
+        {lvl:"warning", badge:"Presqu'accident", title:"Effondrement de berge — Ain (2023)", txt:"Une berge apparemment stable s'est effondrée sous le poids d'un opérateur et de son matériel (perforateur). L'opérateur a pu sauter en arrière à temps. Cause : sol saturé d'eau non visible en surface, absence de sondage préalable."},
+        {lvl:"warning", badge:"Presqu'accident", title:"Pollution accidentelle — Savoie (2022)", txt:"Rupture d'un flexible hydraulique de minipelle dans le lit d'un ruisseau. Dispersion d'huile sur 200m. Intervention d'urgence SDIS + DREAL. Astreinte environnementale de 8 500€. Leçon : kit anti-pollution obligatoire à bord de chaque engin."},
+        {lvl:"good", badge:"Bonne pratique", title:"Système de ligne de vie berge — standard agence", txt:"Depuis 2023, toute intervention à moins de 2m d'une berge déclenche automatiquement la mise en place d'une ligne de vie horizontale avec longes individuelles. Résultat : 0 chute en berge sur 18 mois."},
+        {lvl:"good", badge:"Bonne pratique", title:"Vigie météo + crue — protocole quotidien", txt:"Chaque matin à 7h, le chef de chantier consulte vigicrues.gouv.fr et Météo-France. Si alerte orange ou rouge : arrêt des travaux au bord de l'eau et zone de sécurité portée à 10m. Protocole appliqué sur tous les chantiers eau de l'agence."},
+      ]
+    },
+    /* STEP 3 — QUIZ 7 questions */
+    { type:"quiz", title:"Quiz — Cours d'eau",
+      qs:[
+        { q:"À quelle distance minimum de la berge le port du gilet de sauvetage est-il obligatoire ?",
+          cas:"🔴 Cas : un opérateur estimait être assez loin du bord. La berge a cédé à 1,8m du bord.",
+          opts:["5 mètres","3 mètres","2 mètres","Seulement dans l'eau"], ans:2,
+          ok:"✅ Exact ! Moins de 2m = gilet obligatoire sans exception, même sur berge apparemment stable.",
+          ko:"❌ La règle Guintoli : moins de 2m du bord = gilet de sauvetage obligatoire. Les berges peuvent céder sans prévenir."},
+        { q:"Que faut-il vérifier chaque matin avant toute intervention sur un chantier près d'un cours d'eau ?",
+          cas:"🔴 Cas : une crue non anticipée a surpris une équipe travaillant en berge à 7h30.",
+          opts:["Uniquement les EPI","La météo et vigicrues.gouv.fr","L'heure de marée","Le planning de livraison"], ans:1,
+          ok:"✅ Correct ! Météo-France + vigicrues.gouv.fr chaque matin, avant de commencer. C'est obligatoire sur tous les chantiers eau de l'agence.",
+          ko:"❌ Il faut impérativement consulter vigicrues.gouv.fr ET la météo chaque matin avant d'intervenir en cours d'eau."},
+        { q:"Quel matériel de sauvetage est obligatoirement présent sur chaque chantier cours d'eau ?",
+          cas:"🟠 Cas : lors d'une chute dans la rivière, aucun matériel de sauvetage n'était à portée de main.",
+          opts:["Un gilet de sauvetage dans le véhicule","Perche + bouée + corde de jet (15m min.)","Un téléphone chargé","Des EPI dans le camion"], ans:1,
+          ok:"✅ Correct ! Le kit sauvetage (perche + bouée + corde de jet) doit être positionné sur site en permanence, pas dans le véhicule.",
+          ko:"❌ Le kit obligatoire : perche de sauvetage + bouée + corde de jet d'au moins 15m, positionnés sur le chantier."},
+        { q:"Qu'est-ce que la leptospirose et comment se transmet-elle sur un chantier cours d'eau ?",
+          cas:"🟡 Info : 2 cas de leptospirose recensés dans le BTP français chaque année.",
+          opts:["Une allergie aux plantes aquatiques","Une maladie transmise par l'eau contaminée par les rongeurs","Une intoxication par les algues","Une infection virale de l'air"], ans:1,
+          ok:"✅ Exact ! La leptospirose est une bactérie présente dans l'eau contaminée par l'urine de rats/ragondins. Port de gants et de waders obligatoire.",
+          ko:"❌ La leptospirose se transmet par contact avec l'eau contaminée par des déjections de rongeurs. Porter des gants et des waders protège."},
+        { q:"Qu'impose la Loi sur l'eau avant tout chantier impactant un cours d'eau ou ses berges ?",
+          cas:"🟡 Info : une intervention sans déclaration Loi sur l'eau peut entraîner un arrêt de chantier immédiat.",
+          opts:["Informer seulement le maire","Souscrire une assurance spécifique","Une déclaration ou autorisation selon l'impact","Aucune démarche particulière"], ans:2,
+          ok:"✅ Correct ! Selon l'importance de l'impact : déclaration (travaux mineurs) ou autorisation préfectorale (travaux impactants). À obtenir AVANT de commencer.",
+          ko:"❌ La Loi sur l'eau impose une déclaration ou une autorisation préfectorale selon l'ampleur des travaux, à obtenir avant tout démarrage."},
+        { q:"Que faire en cas de déversement accidentel d'hydrocarbures dans un cours d'eau ?",
+          cas:"🔴 Cas réel : rupture de flexible hydraulique dans un ruisseau → pollution 200m + amende DREAL.",
+          opts:["Attendre que ça se dilue","Utiliser le kit anti-pollution embarqué, alerter le chef de chantier et le 18","Jeter du sable dessus et continuer","Mettre des EPI et nettoyer seul"], ans:1,
+          ok:"✅ Exact ! Priorité : déployer le kit anti-pollution embarqué, stopper la source, alerter le chef de chantier immédiatement et appeler le 18 (SDIS) si pollution étendue.",
+          ko:"❌ En cas de pollution : kit anti-pollution immédiat + alerte chef de chantier + appel 18 si nécessaire. Toute pollution non signalée engage la responsabilité pénale de l'entreprise."},
+        { q:"Peut-on intervenir seul à moins de 2m d'une berge ?",
+          cas:"🔴 Règle absolue de sécurité de l'agence La Chavanne.",
+          opts:["Oui si on a un gilet","Oui si la berge semble stable","Non, jamais — binôme obligatoire","Oui si le travail dure moins de 30 min"], ans:2,
+          ok:"✅ Correct ! Travail en berge = binôme OBLIGATOIRE, sans exception. Un accident seul en berge peut être fatal car aucun secours n'est possible rapidement.",
+          ko:"❌ Il est formellement interdit de travailler seul à moins de 2m d'une berge. Le binôme est une règle absolue de l'agence."},
+      ]
+    },
+    /* STEP 4 — SIGNATURE */
+    { type:"sign", title:"Validation de l'accueil" }
+  ]
+},
+
+/* ─────────────────── INVASIVES ─────────────────── */
+inv:{
+  name:"Espèces invasives", emoji:"🌿", color:"#18693A", pillBg:"rgba(24,105,58,.12)",
+  steps:[
+    { type:"info", title:"Risques & EPI — Espèces invasives",
+      sections:[
+        { head:"⚠️ Risques liés aux espèces végétales invasives", items:[
+          {c:"#B83025", t:"Irritations cutanées et respiratoires : sève, pollen et aérosols de renouée du Japon"},
+          {c:"#B83025", t:"Intoxication par produits phytosanitaires : absorption cutanée, inhalation, ingestion"},
+          {c:"#B83025", t:"Allergies sévères : certaines invasives (berce du Caucase) provoquent des brûlures au 3e degré au soleil"},
+          {c:"#C86A00", t:"Propagation accidentelle : un fragment de 1cm de renouée peut redonner une plante entière"},
+          {c:"#C86A00", t:"Contamination des sols et cours d'eau par les produits de traitement phytosanitaire"},
+          {c:"#18693A", t:"Obligation réglementaire : déchets invasifs = déchets spéciaux → filière agréée UNIQUEMENT"},
+          {c:"#18693A", t:"Interdiction de compostage, broyage non confiné ou abandon sur site des espèces invasives"},
+        ]},
+        { head:"🦺 EPI obligatoires selon l'activité", items:[
+          {c:"#18693A", t:"Arrachage/coupe manuel : gants résistants aux coupures, lunettes, masque FFP2 si poussières"},
+          {c:"#18693A", t:"Broyage : combinaison intégrale, masque FFP2 ou FFP3, lunettes étanches, gants nitrile"},
+          {c:"#18693A", t:"Traitement phytosanitaire : combinaison type 4 ou 5, masque FFP3 avec filtre A2P3, gants nitrile épaisseur 0.5mm min., bottes imperméables"},
+          {c:"#18693A", t:"Berce du Caucase : combinaison imperméable INTÉGRALE + protection visage complète + gants épais. Contact = brûlures graves."},
+        ]},
+        { head:"📋 Règles opérationnelles obligatoires", items:[
+          {c:"#002856", t:"Lecture obligatoire de la FDS (Fiche de Données Sécurité) du produit utilisé AVANT toute application"},
+          {c:"#002856", t:"Interdiction formelle de traiter par vent > 3 Beaufort (feuilles qui bougent légèrement)"},
+          {c:"#002856", t:"Délai de rentrée (DRE) après traitement : respecter strictement le délai inscrit sur l'étiquette"},
+          {c:"#002856", t:"Conditionnement des déchets végétaux : double sac hermétique labellisé 'Déchets végétaux invasifs'"},
+          {c:"#002856", t:"Nettoyage du matériel : laver engins et outils AVANT de quitter le site pour éviter la propagation"},
+          {c:"#002856", t:"Registre de traitement : noter produit, dose, opérateur, conditions météo à chaque intervention"},
+        ]}
+      ]
+    },
+    { type:"risks", title:"Cas concrets — Agence La Chavanne",
+      risks:[
+        {lvl:"danger", badge:"Accident", title:"Brûlures chimiques — Berce du Caucase (2022)", txt:"Un opérateur a travaillé en tee-shirt au contact de la berce du Caucase par soleil. Brûlures 2e degré sur les avant-bras (contact sève + UV). Hospitalisation 4 jours. La berce du Caucase contient des furanocoumarines photosensibilisantes. EPI intégral OBLIGATOIRE."},
+        {lvl:"danger", badge:"Accident", title:"Intoxication phytosanitaire — Ain (2023)", txt:"Opérateur ayant appliqué un herbicide systémique sans masque par température > 25°C. Maux de tête sévères, vomissements, malaise. Arrêt de travail 5 jours. Cause : vêtements inadaptés + température favorisant l'évaporation du produit."},
+        {lvl:"warning", badge:"Presqu'accident", title:"Propagation de renouée — Savoie (2023)", txt:"Des résidus de renouée du Japon chargés dans une benne non couverte ont chuté sur la route lors du transport. Recolonisation détectée 6 mois plus tard à 3km du chantier initial. Surcoût : 12 000€ de reprise."},
+        {lvl:"warning", badge:"Presqu'accident", title:"Contamination cours d'eau — Isère (2022)", txt:"Boues de rinçage du pulvérisateur jetées en bord de chantier ont atteint le fossé. Contrôle DREAL + mise en demeure. Travaux suspendus 3 jours. Tout rinçage de matériel phyto doit se faire sur aire étanche."},
+        {lvl:"good", badge:"Bonne pratique", title:"Protocole 'sas de décontamination' — standard agence", txt:"Sur les chantiers invasives, un sas de décontamination (bac de lavage + brosse + eau) est installé à la sortie de la zone. Chaque opérateur nettoie bottes et outils AVANT de quitter la zone. 0 propagation accidentelle depuis mise en place."},
+        {lvl:"good", badge:"Bonne pratique", title:"Registre numérique de traitement", txt:"Toutes les interventions phytosanitaires sont enregistrées sur un registre numérique (produit, dose, opérateur, météo, DRE). Permet de prouver la conformité réglementaire et de tracer les éventuels problèmes de santé ultérieurs."},
+      ]
+    },
+    { type:"quiz", title:"Quiz — Espèces invasives",
+      qs:[
+        { q:"Quelle taille de fragment de renouée du Japon suffit à redonner une nouvelle plante ?",
+          cas:"🟡 Info : la renouée du Japon est considérée comme l'une des pires espèces invasives mondiales.",
+          opts:["50 cm","10 cm","1 cm","Aucun fragment, il faut une graine"], ans:2,
+          ok:"✅ Exact ! Un fragment de tige ou de rhizome de 1cm seulement peut redonner une plante entière. C'est pourquoi le confinement des déchets est critique.",
+          ko:"❌ Attention : 1cm de fragment suffit ! C'est la raison pour laquelle les déchets de renouée doivent être confinés hermétiquement."},
+        { q:"Quel EPI est INDISPENSABLE lors du broyage de renouée du Japon ?",
+          cas:"🔴 Cas : 2 opérateurs hospitalisés pour irritations bronchiques suite à broyage sans masque.",
+          opts:["Casque de chantier classique","Masque FFP2 ou FFP3 + lunettes étanches + combinaison","Juste des gants","Lunettes de soleil"], ans:1,
+          ok:"✅ Correct ! Broyage = aérosols dangereux. Masque FFP2 minimum (FFP3 recommandé) + lunettes étanches + combinaison intégrale.",
+          ko:"❌ Le broyage projette des aérosols irritants. EPI obligatoires : masque FFP2/FFP3 + lunettes étanches + combinaison."},
+        { q:"Comment doit-on conditionner les déchets végétaux issus d'espèces invasives ?",
+          cas:"🟠 Cas : des déchets laissés en benne ouverte ont été dispersés sur 3km lors du transport.",
+          opts:["En benne à déchets verts classique","En compost sur site","En double sac hermétique labellisé + filière agréée","En les laissant sécher sur place"], ans:2,
+          ok:"✅ Exact ! Double sac hermétique labellisé 'Déchets invasifs' + évacuation obligatoire vers filière agréée. Jamais de compostage ni d'abandon.",
+          ko:"❌ Les déchets d'espèces invasives sont des déchets spéciaux : double sac hermétique + filière agréée UNIQUEMENT."},
+        { q:"À partir de quelle vitesse de vent est-il interdit de traiter avec des produits phytosanitaires ?",
+          cas:"🟡 Info : le vent disperse les aérosols de traitement bien au-delà de la zone cible.",
+          opts:["Vent > 5 Beaufort (arbres qui bougent)","Vent > 3 Beaufort (feuilles qui bougent légèrement)","Vent > 7 Beaufort (difficile de marcher)","Il n'y a pas de limite légale"], ans:1,
+          ok:"✅ Correct ! Vent > 3 Beaufort = interdiction formelle de traiter. La réglementation française interdit le traitement en conditions de vent.",
+          ko:"❌ La limite légale est 3 Beaufort (feuilles qui bougent légèrement). Au-delà, le traitement est interdit."},
+        { q:"Qu'est-ce que la Fiche de Données de Sécurité (FDS) et qui doit la lire ?",
+          cas:"🟡 Info : la FDS contient toutes les informations sur les risques et les premiers secours.",
+          opts:["Un document interne à Guintoli, réservé au conducteur de travaux","Un document du fabricant que TOUT opérateur doit lire AVANT d'utiliser le produit","Un formulaire à remplir après incident","Un document optionnel pour les produits courants"], ans:1,
+          ok:"✅ Exact ! La FDS est obligatoirement remise par le fabricant. TOUT opérateur utilisant le produit doit l'avoir lue avant utilisation. Elle précise les EPI, les premiers secours, et les mesures d'urgence.",
+          ko:"❌ La FDS doit être lue par TOUT opérateur avant utilisation. Elle est obligatoire et disponible auprès du fabricant et du chef de chantier."},
+        { q:"Que faire si on entre accidentellement en contact avec de la berce du Caucase puis s'expose au soleil ?",
+          cas:"🔴 Attention : la berce du Caucase provoque des brûlures graves si contact + exposition solaire.",
+          opts:["Se laver les mains et continuer","Rincer abondamment à l'eau, couvrir la zone et consulter un médecin EN URGENCE","Appliquer de la crème solaire","Mettre ses gants et continuer"], ans:1,
+          ok:"✅ Correct ! Contact berce + soleil = brûlures 2e/3e degré. Rincer à l'eau abondamment, couvrir soigneusement la zone pour éviter le soleil et consulter un médecin en urgence.",
+          ko:"❌ C'est une urgence médicale ! Rincer abondamment à l'eau, protéger la zone du soleil (les effets se déclenchent à la lumière) et consulter un médecin immédiatement."},
+        { q:"Pourquoi faut-il nettoyer les engins et outils AVANT de quitter un chantier espèces invasives ?",
+          cas:"🟠 Cas : une roue de dumper non nettoyée a propagé de la renouée à 2km du chantier.",
+          opts:["Pour des raisons esthétiques uniquement","Pour éviter la propagation des espèces invasives sur d'autres sites","Pour respecter le chantier suivant","C'est seulement recommandé, pas obligatoire"], ans:1,
+          ok:"✅ Exact ! Chaque fragment ou graine transporté sur un outil ou un engin peut créer une nouvelle colonie sur le prochain chantier. Nettoyage obligatoire AVANT de quitter le site.",
+          ko:"❌ Le nettoyage des engins et outils est OBLIGATOIRE avant de quitter le site pour éviter toute propagation d'espèces invasives vers d'autres zones."},
+      ]
+    },
+    { type:"sign", title:"Validation de l'accueil" }
+  ]
+},
+
+/* ─────────────────── ENV ─────────────────── */
+env:{
+  name:"Travaux d'environnement", emoji:"🌍", color:"#A06800", pillBg:"rgba(160,104,0,.12)",
+  steps:[
+    { type:"info", title:"Risques & EPI — Travaux d'environnement",
+      sections:[
+        { head:"⚠️ Risques spécifiques en milieu naturel sensible", items:[
+          {c:"#B83025", t:"Isolement : chantiers éloignés des secours, couverture réseau souvent inexistante"},
+          {c:"#B83025", t:"Faune sauvage dangereuse : vipères, nids de guêpes/frelons asiatiques, tiques (maladie de Lyme)"},
+          {c:"#B83025", t:"Noyade et chutes : terrains marécageux, trous cachés par la végétation, fossés masqués"},
+          {c:"#C86A00", t:"Conditions météo extrêmes : orage, foudre en zone exposée, chaleur extrême ou hypothermie"},
+          {c:"#C86A00", t:"Sols non portants : zones de tourbe, vases profondes, risque d'enlisement avec engins"},
+          {c:"#18693A", t:"Espèces protégées : délit pénal si perturbation sans dérogation (article L.411-1 code env.)"},
+          {c:"#18693A", t:"Zones Natura 2000 : évaluation des incidences obligatoire, travaux soumis à autorisation"},
+        ]},
+        { head:"🦺 EPI et équipements obligatoires", items:[
+          {c:"#A06800", t:"Bottes de sécurité hautes imperméables + guêtres anti-vipère dans les zones à risque"},
+          {c:"#A06800", t:"Répulsif anti-tiques + vêtements couvrants (manches longues, pantalon rentré dans les chaussettes)"},
+          {c:"#A06800", t:"Casque + lunettes + gants en permanence lors des interventions avec outillage"},
+          {c:"#A06800", t:"Kit de premiers secours incluant EpiPen si opérateur allergique aux piqûres d'insectes"},
+        ]},
+        { head:"📋 Obligations avant d'intervenir en milieu naturel", items:[
+          {c:"#002856", t:"Reconnaissance terrain obligatoire de 30 min avec fiche de reconnaissance remplie et signée"},
+          {c:"#002856", t:"Vérifier les arrêtés de protection et les cartographies Natura 2000 / ZNIEFF"},
+          {c:"#002856", t:"Consulter la météo + alerte orage (si alerte orange/rouge : arrêt et mise à l'abri)"},
+          {c:"#002856", t:"Vérifier que la communication fonctionne : radio, téléphone satellite si zone blanche"},
+          {c:"#002856", t:"Définir le point de rassemblement + itinéraire d'évacuation avec toute l'équipe"},
+          {c:"#002856", t:"Briefing faune : identifier les espèces protégées présentes et les zones sensibles à éviter"},
+        ]}
+      ]
+    },
+    { type:"risks", title:"Cas concrets — Agence La Chavanne",
+      risks:[
+        {lvl:"danger", badge:"Accident", title:"Enlisement d'un engin — Savoie (2022)", txt:"Un dumper articulé s'est enlisé jusqu'aux essieux dans une zone de tourbe non identifiée sur le plan. Opérateur évacué par hélico car inaccessible autrement. Chantier arrêté 3 jours, coût de dépannage : 18 000€. Leçon : reconnaissance terrain obligatoire + sondages de portance avant tout accès engin."},
+        {lvl:"danger", badge:"Accident", title:"Chute en zone humide — Isère (2023)", txt:"Un opérateur est tombé dans un fossé de 1,5m dissimulé par la végétation lors d'une intervention en zone humide. Fracture de la cheville. Cause : absence de reconnaissance visuelle préalable et végétation masquant les dangers."},
+        {lvl:"warning", badge:"Presqu'accident", title:"Foudroiement proche — Haute-Savoie (2023)", txt:"Éclair à 80m d'une équipe de 4 personnes travaillant en zone dégagée. Aucun blessé mais choc intense. La vigilance orange orage était active depuis 3h mais n'avait pas été consultée. Protocole orage appliqué depuis : arrêt dès alerte jaune en zone exposée."},
+        {lvl:"warning", badge:"Presqu'accident", title:"Nid de frelons asiatiques — Ain (2022)", txt:"Un opérateur a perturbé un nid de frelons asiatiques lors du débroussaillage. 12 piqûres, évacuation héliportée car l'opérateur était allergique (non déclaré). Leçon : vérification des allergies dans le dossier médical + EpiPen obligatoire sur tous les chantiers environnement."},
+        {lvl:"good", badge:"Bonne pratique", title:"Fiche de reconnaissance terrain — protocole 30 min", txt:"Avant chaque chantier en milieu naturel, 30 min de reconnaissance terrain avec fiche dédiée : portance du sol, présence de faune/flore protégée, accès secours, zones de danger. Fiche archivée dans le dossier chantier. Réduction des incidents imprévus de 70% depuis mise en place."},
+        {lvl:"good", badge:"Bonne pratique", title:"Application mobile espèces protégées", txt:"Chaque chef de chantier dispose de l'application INPN (Inventaire National du Patrimoine Naturel) permettant de vérifier instantanément les espèces protégées présentes sur la zone de travaux. En cas de découverte, remontée immédiate à l'écologue de l'agence."},
+      ]
+    },
+    { type:"quiz", title:"Quiz — Travaux d'environnement",
+      qs:[
+        { q:"Que prévoit l'article L.411-1 du Code de l'environnement en cas de perturbation d'espèces protégées ?",
+          cas:"🔴 Cas : un nid de busard découvert lors du chantier. L'arrêt a évité une infraction pénale.",
+          opts:["Une simple amende administrative","Un délit pénal pouvant aller jusqu'à 3 ans de prison et 150 000€ d'amende","Une obligation de replantation","Aucune sanction si c'est involontaire"], ans:1,
+          ok:"✅ Exact ! Perturber une espèce protégée sans dérogation est un DÉLIT PÉNAL (art. L.411-1) : jusqu'à 3 ans d'emprisonnement et 150 000€ d'amende.",
+          ko:"❌ C'est un délit pénal ! Jusqu'à 3 ans d'emprisonnement et 150 000€ d'amende. En cas de découverte d'espèce protégée : arrêt immédiat et remontée à l'écologue."},
+        { q:"Quelle est la durée minimale de la reconnaissance terrain obligatoire avant une intervention en milieu naturel ?",
+          cas:"🟡 Standard de l'agence La Chavanne depuis 2022.",
+          opts:["5 minutes","15 minutes","30 minutes","2 heures"], ans:2,
+          ok:"✅ Correct ! 30 minutes minimum avec fiche de reconnaissance remplie et signée, archivée dans le dossier chantier.",
+          ko:"❌ La reconnaissance terrain dure 30 minutes minimum et donne lieu à une fiche remplie et signée."},
+        { q:"En cas d'alerte météo orange pour orage sur votre zone de chantier en milieu exposé, que faites-vous ?",
+          cas:"🔴 Cas : un opérateur touché par la foudre à 80m en zone exposée, alerte orange non consultée.",
+          opts:["On continue si ça ne tonne pas encore","On prévient l'équipe et on guette","Arrêt immédiat des travaux et mise à l'abri","On met un casque et on continue"], ans:2,
+          ok:"✅ Exact ! Alerte orange en zone exposée (dégagée, en hauteur, près de l'eau) = arrêt immédiat et mise à l'abri. Pas de prise de risque.",
+          ko:"❌ Alerte orange = arrêt IMMÉDIAT en zone exposée. La foudre peut frapper sans tonnerre préalable visible."},
+        { q:"Qu'est-ce qu'une zone Natura 2000 ?",
+          cas:"🟡 Info : une grande partie des chantiers environnement Guintoli se situe en zones Natura 2000.",
+          opts:["Une zone industrielle protégée","Un réseau européen de sites naturels protégés soumis à évaluation des incidences","Un classement national des forêts","Une zone où les travaux sont totalement interdits"], ans:1,
+          ok:"✅ Correct ! Natura 2000 est un réseau européen de sites naturels protégés. Toute intervention doit faire l'objet d'une évaluation des incidences. Les travaux ne sont pas interdits mais encadrés.",
+          ko:"❌ Natura 2000 est un réseau européen de protection des habitats et espèces. Travaux possibles mais soumis à évaluation des incidences obligatoire."},
+        { q:"Comment se protéger correctement contre les tiques lors d'une intervention en milieu naturel ?",
+          cas:"🟡 Info : la maladie de Lyme (transmise par les tiques) peut provoquer des complications graves si non traitée.",
+          opts:["Porter des sandales pour mieux voir les tiques","Manches longues, pantalon rentré dans chaussettes, répulsif + inspection quotidienne du corps","Mettre de la crème solaire","Agiter les herbes avant de marcher"], ans:1,
+          ok:"✅ Exact ! Protection complète : vêtements couvrants, pantalon dans chaussettes, répulsif anti-tiques (DEET ou picaridine), et inspection systématique du corps en fin de journée.",
+          ko:"❌ La protection anti-tiques : vêtements couvrants (manches longues, pantalon dans les chaussettes), répulsif, et inspection du corps chaque soir."},
+        { q:"Vous découvrez un sol qui s'affaisse sous vos pieds. Quelle est la bonne réaction ?",
+          cas:"🟠 Cas : un dumper enlisé jusqu'aux essieux dans une zone de tourbe. Opérateur évacué par hélico.",
+          opts:["Accélérer pour traverser plus vite","Reculer doucement, baliser la zone et alerter le chef de chantier","Appeler du renfort et continuer","Tester avec un autre engin plus léger"], ans:1,
+          ok:"✅ Correct ! Sol qui s'affaisse = danger d'enlisement immédiat. Reculer immédiatement, baliser la zone et alerter le chef de chantier pour sondage de portance.",
+          ko:"❌ Sol qui s'affaisse = STOP. Reculer immédiatement, baliser la zone et alerter le chef de chantier. Un enlisement peut être fatal."},
+        { q:"Que faire si vous découvrez une espèce végétale ou animale inconnue sur la zone de travaux ?",
+          cas:"🟡 Bonne pratique de l'agence : l'application INPN permet l'identification instantanée sur smartphone.",
+          opts:["L'enlever pour dégager la zone","Continuer les travaux, ce n'est sûrement pas protégée","Photographier, stopper les travaux à proximité et contacter l'écologue de l'agence","Signaler uniquement en fin de journée"], ans:2,
+          ok:"✅ Exact ! Photographier + arrêt des travaux à proximité + contact immédiat avec l'écologue de l'agence. Ne jamais supposer qu'une espèce n'est pas protégée.",
+          ko:"❌ En cas de découverte d'espèce inconnue : photo + arrêt des travaux à proximité + contact immédiat avec l'écologue. Ne jamais prendre de risque."},
+      ]
+    },
+    { type:"sign", title:"Validation de l'accueil" }
+  ]
+},
+
+/* ─────────────────── TERRASSEMENT ─────────────────── */
+ter:{
+  name:"Terrassement / Coactivité", emoji:"🚜", color:"#002856", pillBg:"rgba(0,40,86,.12)",
+  steps:[
+    { type:"info", title:"Risques & EPI — Terrassement / Coactivité",
+      sections:[
+        { head:"⚠️ Risques majeurs liés aux engins et à la coactivité", items:[
+          {c:"#B83025", t:"Collision piéton/engin : 1er cause d'accident mortel dans le BTP. Zone de 5m autour d'un engin = zone dangereuse absolue"},
+          {c:"#B83025", t:"Chute dans une fouille ou une tranchée : talutage insuffisant, éboulement sans signe précurseur"},
+          {c:"#B83025", t:"Endommagement de réseau enterré : électricité, gaz, eau, fibre — risque électrocution / explosion"},
+          {c:"#C86A00", t:"Renversement d'engin : terrain dénivelé, surcharge, sol non portant en bordure de fouille"},
+          {c:"#C86A00", t:"Bruit excessif : exposition prolongée aux engins sans bouchons = surdité professionnelle irréversible"},
+          {c:"#C86A00", t:"Poussières de silice cristalline : inhalation chronique → silicose (maladie professionnelle graves)"},
+          {c:"#18693A", t:"Coactivité non coordonnée : interférence entre différentes entreprises sans plan de prévention"},
+          {c:"#18693A", t:"Vibrations : conducteurs d'engins exposés aux vibrations corps entier → pathologies rachidiennes"},
+        ]},
+        { head:"🦺 EPI obligatoires sur chantier terrassement", items:[
+          {c:"#002856", t:"Casque de chantier classe I ou II avec jugulaire pour les conducteurs lors de sortie de cabine"},
+          {c:"#002856", t:"Chaussures de sécurité S3 (antistatique, embout acier, semelle anti-perforation)"},
+          {c:"#002856", t:"Vêtements haute visibilité classe 3 minimum (combinaison ou veste + pantalon)"},
+          {c:"#002856", t:"Bouchons d'oreilles ou casque anti-bruit si niveau sonore > 85 dB(A)"},
+          {c:"#002856", t:"Masque anti-poussières FFP2 lors des travaux de terrassement en sol sec ou rocheux"},
+          {c:"#002856", t:"Gants anti-vibrations pour conducteurs d'engins et utilisateurs de marteaux-piqueurs"},
+        ]},
+        { head:"📋 Règles fondamentales de coactivité", items:[
+          {c:"#002856", t:"CONTACT VISUEL OBLIGATOIRE avec le conducteur d'engin avant tout croisement ou passage dans sa zone"},
+          {c:"#002856", t:"DT-DICT obligatoire avant tout terrassement : vérification et marquage de TOUS les réseaux"},
+          {c:"#002856", t:"Voie de circulation piétonne balisée et physiquement séparée de la circulation des engins"},
+          {c:"#002856", t:"Plan de prévention ou PPSPS signé par toutes les entreprises présentes sur le chantier"},
+          {c:"#002856", t:"Briefing sécurité matinal quotidien de 10 min avec toutes les entreprises présentes"},
+          {c:"#002856", t:"Talutage selon la nature du sol : argile 1/1, limon 3/2, sable 2/1, roche 4/1 minimum"},
+        ]}
+      ]
+    },
+    { type:"risks", title:"Cas concrets — Agence La Chavanne",
+      risks:[
+        {lvl:"danger", badge:"Accident", title:"Collision engin/piéton — Ain (2022)", txt:"Un opérateur marchant dans l'angle mort d'une pelle 20T a été renversé lors d'une rotation. Fractures multiples des membres inférieurs. ITT de 6 mois. Cause : absence de voie piétonne dédiée et aucun contact visuel établi. Résultat : nouveau protocole angle mort appliqué sur toute l'agence."},
+        {lvl:"danger", badge:"Accident", title:"Endommagement réseau gaz — Isère (2021)", txt:"Un godet de pelle a percuté une canalisation de gaz non référencée sur les plans DT. Évacuation d'urgence de 200m, intervention GrDF, chantier arrêté 2 jours. Coût total : 45 000€. Leçon : réalisation obligatoire de tranchées d'investigation avant terrassement dans toute zone urbaine ou péri-urbaine."},
+        {lvl:"warning", badge:"Presqu'accident", title:"Éboulement de fouille — Haute-Savoie (2023)", txt:"Une fouille en argile talutée à 80° s'est effondrée sur 4m. Un opérateur présent dans la fouille a pu s'échapper. L'argile plastique ne respecte pas les règles de talutage standard. Leçon : toujours prendre en compte la nature du sol dans les calculs de talutage."},
+        {lvl:"warning", badge:"Presqu'accident", title:"Renversement de dumper — Savoie (2022)", txt:"Un dumper articulé chargé a basculé en bordure d'une fouille dont le bord n'était pas suffisamment éloigné. Cabine intacte, conducteur indemne. Cause : distance de sécurité entre le bord de la fouille et la piste de circulation non respectée (doit être ≥ à la profondeur de la fouille)."},
+        {lvl:"good", badge:"Bonne pratique", title:"Protocole 'angle mort' — standard agence 2023", txt:"Depuis 2023, toute pelle de plus de 5T est équipée d'un système de détection radar des personnes dans l'angle mort (alarme sonore + visuelle en cabine). De plus, chaque engin porte un marquage visuel des zones dangereuses au sol (peinture jaune). 0 incident piéton/engin depuis mise en place."},
+        {lvl:"good", badge:"Bonne pratique", title:"Briefing sécurité matinal — 10 minutes chrono", txt:"Chaque matin à 7h30, briefing de 10 minutes obligatoire avec toutes les entreprises : zones actives du jour, engins en mouvement, accès interdits, météo. Un tableau blanc magnétique sur le chantier affiche les zones actives mises à jour chaque matin. Réduction des quasi-accidents de coactivité de 65%."},
+      ]
+    },
+    { type:"quiz", title:"Quiz — Terrassement / Coactivité",
+      qs:[
+        { q:"Quelle est la distance minimale de la zone dangereuse autour d'un engin en fonctionnement ?",
+          cas:"🔴 Rappel : la collision piéton/engin est la 1ère cause d'accident mortel dans le BTP.",
+          opts:["1 mètre","3 mètres","5 mètres","10 mètres"], ans:2,
+          ok:"✅ Exact ! 5 mètres minimum autour de tout engin en fonctionnement. Cette zone est absolument interdite aux piétons sans accord préalable du conducteur.",
+          ko:"❌ La zone dangereuse est de 5 mètres minimum. À l'intérieur, les piétons n'ont pas le droit d'entrer sans contact visuel et accord explicite du conducteur."},
+        { q:"Que signifie DT-DICT et pourquoi est-ce obligatoire avant tout terrassement ?",
+          cas:"🔴 Cas : godet percutant une canalisation gaz non référencée → évacuation 200m, 45 000€ de coût.",
+          opts:["Document Technique d'Inventaire — facultatif","Déclaration de Travaux et Déclaration d'Intention de Commencement de Travaux — obligatoire pour localiser les réseaux","Diagnostic Terrain et Inspection du Chantier — recommandé","Document de Travaux Internes — interne à Guintoli"], ans:1,
+          ok:"✅ Correct ! DT-DICT = Déclaration de Travaux + Déclaration d'Intention de Commencement de Travaux. Obligatoire avant tout terrassement pour localiser et marquer TOUS les réseaux enterrés.",
+          ko:"❌ DT-DICT est OBLIGATOIRE avant tout terrassement. Il permet d'obtenir les plans des réseaux enterrés auprès de tous les gestionnaires (EDF, GrDF, eau, télécom...)."},
+        { q:"Vous devez traverser la zone d'action d'une pelle 20T en rotation. Que faites-vous ?",
+          cas:"🔴 Cas réel : opérateur heurté lors d'une rotation sans contact visuel préalable. 6 mois d'ITT.",
+          opts:["Je passe vite derrière l'engin","Je crie fort pour me signaler","Je cherche le contact visuel avec le conducteur, j'attends l'immobilisation de l'engin et son accord explicite","Je passe si le godet est levé"], ans:2,
+          ok:"✅ Parfait ! Contact visuel + immobilisation de l'engin + accord explicite du conducteur. Trois étapes OBLIGATOIRES avant tout passage dans la zone de travail d'un engin.",
+          ko:"❌ Il faut : (1) contact visuel avec le conducteur, (2) attendre l'immobilisation complète de l'engin, (3) obtenir son accord explicite. Ces 3 étapes sont non-négociables."},
+        { q:"Quel est l'angle de talutage minimum pour une fouille en terrain argileux ?",
+          cas:"🟠 Cas : fouille talutée à 80° dans l'argile → effondrement, opérateur échappe de justesse.",
+          opts:["90° (vertical)","1H/1V (45°) — horizontal égal vertical","3H/2V (56°)","L'angle dépend seulement de la profondeur"], ans:1,
+          ok:"✅ Correct ! En terrain argileux : talutage minimum 1H/1V (1 unité horizontale pour 1 unité verticale). L'argile peut paraître stable mais s'effondre brutalement dès qu'elle sature en eau.",
+          ko:"❌ Pour l'argile : 1H/1V minimum (45°). L'argile est trompeuse : elle semble stable mais peut s'effondrer sans signe précurseur si elle se sature en eau."},
+        { q:"À partir de quel niveau sonore les protections auditives sont-elles obligatoires ?",
+          cas:"🟡 Info : la surdité professionnelle est la 2e maladie professionnelle en France dans le BTP.",
+          opts:["70 dB(A)","80 dB(A)","85 dB(A)","100 dB(A)"], ans:2,
+          ok:"✅ Exact ! Le seuil légal d'obligation du port des protections auditives est 85 dB(A). Sur un chantier terrassement, ce seuil est quasi-systématiquement dépassé.",
+          ko:"❌ Le seuil légal est 85 dB(A). Sur un chantier terrassement (engins, compacteurs, marteaux-piqueurs), ce niveau est très régulièrement dépassé."},
+        { q:"Qu'est-ce qu'un PPSPS et qui doit le rédiger ?",
+          cas:"🟡 Info : le PPSPS est obligatoire dès que plusieurs entreprises travaillent simultanément sur un chantier.",
+          opts:["Plan de Prévention Spécial des Particuliers en Sécurité — l'employeur","Plan Particulier de Sécurité et de Protection de la Santé — chaque entreprise intervenante","Programme de Protection Sécurité Prévention et Sauvetage — le maître d'ouvrage","Protocole de Prévention et Sécurité en Phases Sensibles — le conducteur de travaux"], ans:1,
+          ok:"✅ Correct ! Le PPSPS (Plan Particulier de Sécurité et de Protection de la Santé) est rédigé par CHAQUE entreprise intervenante avant le démarrage des travaux. Il décrit les mesures de prévention spécifiques à ses activités.",
+          ko:"❌ PPSPS = Plan Particulier de Sécurité et de Protection de la Santé. Rédigé par chaque entreprise intervenante, il décrit ses mesures de prévention spécifiques."},
+        { q:"Quelle distance de sécurité minimale doit-il y avoir entre le bord d'une fouille et la piste de circulation des engins ?",
+          cas:"🟠 Cas : dumper basculé en bordure de fouille suite à non-respect de la distance de sécurité.",
+          opts:["50 cm","1 mètre fixe pour toutes fouilles","Distance au moins égale à la profondeur de la fouille","2 mètres fixe pour toutes fouilles"], ans:2,
+          ok:"✅ Exact ! La distance de sécurité doit être AU MOINS égale à la profondeur de la fouille. Pour une fouille de 3m de profondeur : 3m de distance minimum entre le bord et la piste.",
+          ko:"❌ La distance de sécurité = au moins la profondeur de la fouille. Fouille de 3m → 3m minimum entre le bord et tout engin. Cette règle prend en compte le risque d'éboulement."},
+      ]
+    },
+    { type:"sign", title:"Validation de l'accueil" }
+  ]
+}
+}; // fin DATA
+
+/* ════════════════════════════════════
+   STATE
+════════════════════════════════════ */
+let cur=null, sIdx=0, qIdx=0, scores=[], checks=[false,false,false];
+
+/* ════════════════════════════════════
+   NAV
+════════════════════════════════════ */
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function start(key){
+  cur=D[key]; sIdx=0; qIdx=0; scores=[];
+  checks=[false,false,false];
+  const pill=document.getElementById('t-pill');
+  pill.textContent=cur.emoji+' '+cur.name;
+  pill.style.background=cur.pillBg;
+  pill.style.color=cur.color;
+  pill.style.borderColor=cur.color+'55';
+  goTo('sa'); render();
+}
+
+function nextStep(){
+  if(sIdx<cur.steps.length-1){sIdx++;qIdx=0;render();document.getElementById('sa-body').scrollTop=0;window.scrollTo(0,0);}
+}
+
+function updateProg(){
+  const total=cur.steps.length;
+  const pct=Math.round((sIdx/(total-1))*100);
+  document.getElementById('prog-bar').style.width=pct+'%';
+  document.getElementById('prog-lbl').textContent='Étape '+(sIdx+1)+' / '+total;
+  document.getElementById('prog-pct').textContent=pct+' %';
+}
+
+/* ════════════════════════════════════
+   RENDER
+════════════════════════════════════ */
+const stepMeta=[
+  {n:'Risques & EPI',d:'Consignes spécifiques au chantier'},
+  {n:'Cas concrets',d:'Incidents et bonnes pratiques de l\'agence'},
+  {n:'Quiz interactif',d:'Testez vos connaissances — 7 questions'},
+  {n:'Signature',d:'Identification et validation officielle'}
+];
+
+function render(){
+  updateProg();
+  const s=cur.steps[sIdx];
+  const body=document.getElementById('sa-body');
+  const btn=document.getElementById('btn-nxt');
+  const hint=document.getElementById('nxt-hint');
+  const lbl=document.getElementById('nxt-lbl');
+  btn.disabled=false; btn.onclick=nextStep; hint.textContent='';
+
+  const banner=`<div class="step-banner"><div class="sb-num">${sIdx+1}</div><div class="sb-txt"><h4>${stepMeta[sIdx].n}</h4><p>${stepMeta[sIdx].d}</p></div></div>`;
+
+  if(s.type==='info'){
+    let h=banner;
+    s.sections.forEach(sec=>{
+      h+=`<div class="s-hd">${sec.head}</div><div class="i-card"><div>`;
+      sec.items.forEach(it=>h+=`<div class="i-row"><span class="i-dot" style="background:${it.c}"></span>${it.t}</div>`);
+      h+=`</div></div>`;
+    });
+    body.innerHTML=h; lbl.textContent='Voir les cas concrets →';
+  }
+
+  else if(s.type==='risks'){
+    let h=banner;
+    s.risks.forEach(r=>h+=`<div class="r-card ${r.lvl}"><div class="r-badge">${r.badge}</div><div class="r-title">${r.title}</div><div class="r-txt">${r.txt}</div></div>`);
+    body.innerHTML=h; lbl.textContent='Passer au quiz →';
+  }
+
+  else if(s.type==='quiz'){
+    renderQ(banner);
+  }
+
+  else if(s.type==='sign'){
+    body.innerHTML=banner+`
+    <div class="s-hd">👤 Identification du collaborateur</div>
+    <div class="f-card">
+      <div class="f-head">Informations</div>
+      <div class="f-row"><label class="f-lbl">Nom & Prénom *</label><input type="text" class="f-inp" id="f-nom" placeholder="Martin Dupont"></div>
+      <div class="f-row"><label class="f-lbl">Société *</label><input type="text" class="f-inp" id="f-soc" placeholder="Guintoli / sous-traitant"></div>
+      <div class="f-row"><label class="f-lbl">Fonction</label><input type="text" class="f-inp" id="f-fn" placeholder="Ouvrier TP, Conducteur d'engins..."></div>
+      <div class="f-row"><label class="f-lbl">Motif de l'accueil</label>
+        <select class="f-sel" id="f-motif"><option value="">Sélectionner...</option><option>Première arrivée sur le chantier</option><option>Reprise après arrêt ≥ 30 jours</option><option>Stagiaire / Intérimaire</option><option>Personnel d'appoint</option><option>Sous-traitant / Locatier</option></select>
+      </div>
+    </div>
+    <div class="s-hd">✅ Attestations obligatoires</div>
+    <div class="f-card">
+      <div class="f-head">Engagements</div>
+      <div class="chk-row" onclick="tgl(0)"><div class="chk-box" id="cb0"></div><span class="chk-lbl">J'ai pris connaissance de l'ensemble des consignes sécurité présentées lors de cet accueil.</span></div>
+      <div class="chk-row" onclick="tgl(1)"><div class="chk-box" id="cb1"></div><span class="chk-lbl">Je m'engage à respecter les règles de sécurité et à signaler tout incident ou situation dangereuse à mon responsable.</span></div>
+      <div class="chk-row" onclick="tgl(2)"><div class="chk-box" id="cb2"></div><span class="chk-lbl">J'ai été informé(e) de mes droits d'alerte et de retrait conformément au Code du travail.</span></div>
+    </div>`;
+    lbl.textContent='Valider et terminer'; btn.onclick=validate;
+  }
+
+  document.getElementById('sa-title').textContent=s.title||'Accueil Sécurité';
+}
+
+/* ════════════════════════════════════
+   QUIZ ENGINE
+════════════════════════════════════ */
+function renderQ(banner){
+  const s=cur.steps[sIdx];
+  const q=s.qs[qIdx];
+  const total=s.qs.length;
+  const btn=document.getElementById('btn-nxt');
+  const hint=document.getElementById('nxt-hint');
+  const lbl=document.getElementById('nxt-lbl');
+  btn.disabled=true; hint.textContent='Répondez pour continuer';
+
+  const dots=s.qs.map((_,i)=>`<div class="q-dot ${i<qIdx?'done':i===qIdx?'active':''}"></div>`).join('');
+  const lets=['A','B','C','D'];
+  const opts=q.opts.map((o,i)=>`<div class="q-opt" id="qo${i}" onclick="answerQ(${i})"><span class="q-let">${lets[i]}</span>${o}</div>`).join('');
+
+  const isLast=qIdx===total-1;
+  lbl.textContent=isLast?'Voir mes résultats →':'Question suivante →';
+
+  const body=document.getElementById('sa-body');
+  body.innerHTML=banner+`
+  <div class="q-progress">
+    <div class="q-dots">${dots}</div>
+    <div class="q-counter">${qIdx+1} / ${total}</div>
+  </div>
+  <div class="q-card">
+    <div class="q-case">${q.cas}</div>
+    <div class="q-q">${q.q}</div>
+    <div class="q-opts">${opts}</div>
+    <div class="q-fb" id="q-fb"></div>
+    <div class="q-nav"><button class="btn-qnext" id="btn-qnext" onclick="nextQ()">
+      ${isLast?'Voir mes résultats':'Question suivante'}
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button></div>
+  </div>`;
+}
+
+function answerQ(idx){
+  const s=cur.steps[sIdx];
+  const q=s.qs[qIdx];
+  document.querySelectorAll('.q-opt').forEach(o=>o.classList.add('locked'));
+  const ok=idx===q.ans;
+  scores.push(ok);
+  document.getElementById('qo'+idx).classList.add(ok?'correct':'wrong');
+  if(!ok) document.getElementById('qo'+q.ans).classList.add('reveal');
+  const fb=document.getElementById('q-fb');
+  fb.textContent=ok?q.ok:q.ko;
+  fb.className='q-fb show '+(ok?'ok':'ko');
+  document.getElementById('btn-qnext').classList.add('show');
+}
+
+function nextQ(){
+  const s=cur.steps[sIdx];
+  const isLast=qIdx===s.qs.length-1;
+  if(isLast){
+    showScore();
+  } else {
+    qIdx++;
+    const banner=`<div class="step-banner"><div class="sb-num">${sIdx+1}</div><div class="sb-txt"><h4>${stepMeta[sIdx].n}</h4><p>${stepMeta[sIdx].d}</p></div></div>`;
+    renderQ(banner);
+    document.getElementById('sa-body').scrollTop=0;
+  }
+}
+
+function showScore(){
+  const total=scores.length;
+  const good=scores.filter(Boolean).length;
+  const pct=Math.round((good/total)*100);
+  const r=100; const circ=2*Math.PI*r; const dash=circ*(pct/100);
+  const msg=pct>=85?'Excellent ! Vous maîtrisez bien les règles de sécurité de cette thématique.':
+            pct>=60?'Bien ! Quelques points à revoir, consultez les fiches de sécurité.':
+            'Des lacunes importantes à combler. Relisez les consignes avant de commencer.';
+  const clr=pct>=85?'#18693A':pct>=60?'#C86A00':'#B83025';
+
+  const btn=document.getElementById('btn-nxt');
+  const lbl=document.getElementById('nxt-lbl');
+  btn.disabled=false; btn.onclick=nextStep;
+  lbl.textContent='Passer à la signature →';
+  document.getElementById('nxt-hint').textContent='';
+
+  const s=cur.steps[sIdx];
+  const banner=`<div class="step-banner"><div class="sb-num">${sIdx+1}</div><div class="sb-txt"><h4>${stepMeta[sIdx].n}</h4><p>${stepMeta[sIdx].d}</p></div></div>`;
+
+  document.getElementById('sa-body').innerHTML=banner+`
+  <div class="score-card">
+    <div class="score-title">Résultats du quiz</div>
+    <div class="score-ring">
+      <svg width="90" height="90" viewBox="0 0 230 230">
+        <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="18"/>
+        <circle cx="115" cy="115" r="100" fill="none" stroke="${clr}" stroke-width="18"
+          stroke-dasharray="${2*Math.PI*100*(pct/100)} ${2*Math.PI*100}"
+          stroke-linecap="round" transform="rotate(-90 115 115)" style="transition:stroke-dasharray .8s ease"/>
+      </svg>
+      <div class="score-num">
+        <div class="score-big">${good}/${total}</div>
+        <div class="score-of">${pct}%</div>
+      </div>
+    </div>
+    <div class="score-msg">${msg}</div>
+  </div>
+  ${s.qs.map((q,i)=>`
+  <div class="r-card ${scores[i]?'good':'danger'}">
+    <div class="r-badge">${scores[i]?'✓ Correct':'✗ Incorrect'}</div>
+    <div class="r-title">Q${i+1} — ${q.q.substring(0,60)}...</div>
+    <div class="r-txt" style="font-size:12px">${scores[i]?q.ok:q.ko}</div>
+  </div>`).join('')}`;
+}
+
+/* ════════════════════════════════════
+   CHECKBOXES & VALIDATION
+════════════════════════════════════ */
+function tgl(i){
+  checks[i]=!checks[i];
+  document.getElementById('cb'+i).classList.toggle('on',checks[i]);
+}
+
+function validate(){
+  var nom=document.getElementById('f-nom').value.trim();
+  var soc=document.getElementById('f-soc').value.trim();
+  if(!nom||!soc){alert('Merci de renseigner votre nom et votre société.');return;}
+  if(!checks[0]||!checks[1]||!checks[2]){alert('Merci de cocher toutes les cases d\'attestation.');return;}
+  var emailChef=document.getElementById('email-chef')?document.getElementById('email-chef').value.trim():'';
+  var qd=collectQSE();
+  var id='GUI-'+Date.now().toString(36).toUpperCase().slice(-7);
+  var date=new Date().toLocaleDateString('fr-FR');
+  var time=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  var fn=document.getElementById('f-fn').value.trim();
+  var motif=document.getElementById('f-motif').value;
+  var good=scores.filter(Boolean).length, total=scores.length;
+  var pct=total?Math.round(good/total*100):0;
+
+  document.getElementById('sa-body').innerHTML=
+    '<div class="succ-wrap">'
+    +'<div class="succ-ring-wrap"><div class="succ-icon">'
+    +'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F5C800" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>'
+    +'</div><div class="succ-ring"></div></div>'
+    +'<div class="succ-h">Accueil valid\u00e9 !</div>'
+    +'<p class="succ-p">Votre accueil s\u00e9curit\u00e9 a bien \u00e9t\u00e9 enregistr\u00e9. Bonne journ\u00e9e sur le chantier !</p>'
+    +'<div class="succ-id">'+id+'</div>'
+    +'<div class="succ-meta">'+nom+(fn?' — '+fn:'')+'<br>'+soc+(motif?' · '+motif:'')+'<br>'+cur.emoji+' '+cur.name+'<br>Score : '+good+'/'+total+' ('+pct+'%)<br>'+date+' à '+time+'</div>'
+    +'<svg width="120" height="30" viewBox="0 0 155 40" fill="none" style="opacity:.3"><rect width="40" height="40" fill="#002856"/><polygon points="0,40 22,40 0,18" fill="#F5C800"/><text x="50" y="28" font-family="Barlow Condensed,Arial,sans-serif" font-weight="800" font-size="24" letter-spacing="2" fill="#002856" text-anchor="start">GUINTOLI</text></svg>'
+    +'</div>'
+    +'<div class="action-btns" style="padding:0 1.1rem 1rem">'
+    +'<button class="btn-pdf" onclick="openPDF(window._qd,window._nom,window._soc,window._fn,window._motif,window._sc,window._id,window._date,window._time,window._email)">'
+    +'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>'
+    +'Voir &amp; imprimer le PDF</button>'
+    +(emailChef?'<button class="btn-email" onclick="showSendConfirm(window._email,window._id)">'
+    +'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>'
+    +'Envoyer à '+emailChef+'</button>':'')
+    +'<div class="send-ok" id="send-ok"></div>'
+    +'</div>';
+
+  window._qd=qd; window._nom=nom; window._soc=soc; window._fn=fn;
+  window._motif=motif; window._sc=scores.slice(); window._id=id;
+  window._date=date; window._time=time; window._email=emailChef;
+
+  document.getElementById('prog-bar').style.width='100%';
+  document.getElementById('prog-lbl').textContent='Terminé';
+  document.getElementById('prog-pct').textContent='100 %';
+  var btn=document.getElementById('btn-nxt');
+  document.getElementById('nxt-lbl').textContent='Retour à l\'accueil';
+  btn.disabled=false;
+  btn.onclick=function(){goTo('sw');btn.onclick=nextStep;};
+}
+
+/* ════ QSE LOGO SVG ════ */
+const LOGO_SVG_SM = '<svg width="80" height="20" viewBox="0 0 155 40" fill="none"><rect width="40" height="40" fill="#002856"/><polygon points="0,40 22,40 0,18" fill="#F5C800"/><text x="50" y="28" font-family="Barlow Condensed,Arial,sans-serif" font-weight="800" font-size="24" letter-spacing="2" fill="white" text-anchor="start">GUINTOLI</text></svg>';
+
+/* ════ QSE FORM ════ */
+function renderQSE() {
+  const today = new Date().toISOString().split('T')[0];
+  return '<div class="s-hd">📋 Fiche Accueil Qualité Sécurité Environnement</div>'
+  + '<div class="qse-wrap"><div class="qse-hdr">'
+  + '<div style="display:flex;align-items:center;gap:10px">' + LOGO_SVG_SM + '<span class="qse-htitle">Accueil QSE</span></div>'
+  + '<span class="qse-hnum">N° 0001</span></div>'
+  + '<div class="qse-body">'
+
+  /* Identité */
+  + '<div class="qse-sec"><div class="qse-slbl">👤 Accueilli(e)</div>'
+  + '<div class="qse-g2">'
+  + f('qse-nom','NOM') + f('qse-prenom','PRÉNOM')
+  + f('qse-societe','SOCIÉTÉ') + f('qse-tel','TÉLÉPHONE','tel')
+  + f('qse-poste','POSTE / FONCTION') + f('qse-chantier','CHANTIER')
+  + '</div>'
+  + '<div class="qse-g2" style="margin-top:7px">'
+  + '<div class="qse-f"><label class="qse-fl">RESTRICTION MÉDICALE</label><div class="qse-radios">'
+  + radio('med','non','Non') + radio('med','oui','Oui') + '</div></div>'
+  + '<div class="qse-f"><label class="qse-fl">SECOURISTE SST</label><div class="qse-radios">'
+  + radio('sst','non','Non') + radio('sst','oui','Oui') + '</div></div>'
+  + f('qse-permis','PERMIS DE CONDUIRE') + f('qse-caces','CACES / CATÉGORIES')
+  + f('qse-hab','HABILITATIONS MÉTIER') + f('qse-urgence','CONTACT URGENCE')
+  + '</div></div>'
+
+  /* Motif */
+  + '<div class="qse-sec"><div class="qse-slbl">📌 Motif de l\'accueil</div>'
+  + chk('qse-m1','Titulaire — Ancienneté NGE : ....ans')
+  + chk('qse-m2','Locatier / Intérimaire')
+  + chk('qse-m3','Stagiaire')
+  + chk('qse-m4','Reprise après arrêt ≥ 30 jours')
+  + chk('qse-m5','Personnel d\'appoint / interim')
+  + chk('qse-m6','Parrainé(e) — Parrain / Tuteur : <input class="qse-fi" id="qse-parrain" type="text" placeholder="Nom" style="width:120px;display:inline;padding:2px 7px;font-size:12px">')
+  + '</div>'
+
+  /* Accueil Qualité */
+  + '<div class="qse-sec"><div class="qse-slbl">🟦 Accueil Qualité</div>'
+  + chk('qse-q1','Présentation du chantier et des intervenants')
+  + chk('qse-q2','Vie du chantier (installations, affichage, horaires, registres…)')
+  + chk('qse-q3','Travaux à réaliser et procédure(s) à suivre')
+  + chk('qse-q4','Information certification QSE (ISO, MASE, CEFRI…)')
+  + '</div>'
+
+  /* Accueil Environnement */
+  + '<div class="qse-sec"><div class="qse-slbl">🟩 Accueil Environnement</div>'
+  + chk('qse-e1','Mesures environnementales du chantier (enjeux, risques, balisage…)')
+  + chk('qse-e2','Remise du matériel de prévention (kits anti-pollution, bacs de rétention…)')
+  + chk('qse-e3','Conduite à tenir en cas d\'urgence environnementale')
+  + chk('qse-e4','Consignes stockage et tri des déchets')
+  + chk('qse-e5','Consignes particulières (assainissement, zone sensible…)')
+  + '</div>'
+
+  /* Accueil Sécurité */
+  + '<div class="qse-sec"><div class="qse-slbl">🟥 Accueil Sécurité</div>'
+  + chk('qse-s1','Accès, circulation et stationnement sur chantier')
+  + chk('qse-s2','Remise et vérification du matériel sécurité (EPI, EPC…)')
+  + chk('qse-s3','Mesures de prévention du chantier (Analyse risques, PPSPS, PDP…)')
+  + chk('qse-s4','Consignes particulières chantier')
+  + chk('qse-s5','Points de contrôle matériel')
+  + chk('qse-s6','Secouristes du travail et moyens d\'alerte')
+  + chk('qse-s7','Conduite à tenir en cas d\'accident, incident ou presqu\'accident')
+  + chk('qse-s8','Interdiction alcool et drogues sur chantier')
+  + chk('qse-s9','Information droits d\'alerte et de retrait')
+  + '</div>'
+
+  /* Observations */
+  + '<div class="qse-sec"><div class="qse-slbl">📝 Autres observations (consignes spécifiques chantier)</div>'
+  + '<textarea class="qse-fi qse-ta" id="qse-obs" placeholder="Consignes spécifiques au chantier..."></textarea>'
+  + '</div>'
+
+  /* Signatures */
+  + '<div class="qse-sec"><div class="qse-slbl">✍️ Signatures</div>'
+  + '<div class="qse-sign-g">'
+  + '<div class="qse-sign-box"><div class="qse-sign-lbl">Visa accueilli(e)</div>'
+  + f2('qse-visa-emp','Nom Prénom') + f2('qse-date-emp','') + '</div>'
+  + '<div class="qse-sign-box"><div class="qse-sign-lbl">Visa accueillant</div>'
+  + f2('qse-visa-ct','Nom Prénom') + f2('qse-fonc-ct','Fonction') + '</div>'
+  + '</div></div>'
+
+  + '</div></div>';
+}
+
+function f(id, lbl, type) {
+  return '<div class="qse-f"><label class="qse-fl">' + lbl + '</label>'
+    + '<input class="qse-fi" id="' + id + '" type="' + (type||'text') + '" placeholder=""></div>';
+}
+function f2(id, ph) {
+  return '<input class="qse-fi" id="' + id + '" type="text" placeholder="' + ph + '" style="margin-bottom:4px">';
+}
+function radio(name, val, lbl) {
+  var checked = val==='non' ? ' checked' : '';
+  return '<label class="qse-r"><input type="radio" name="' + name + '" value="' + val + '"' + checked + '><span>' + lbl + '</span></label>';
+}
+function chk(id, lbl) {
+  return '<label class="qse-chk"><input type="checkbox" id="' + id + '"><span>' + lbl + '</span></label>';
+}
+
+/* ════ COLLECT QSE ════ */
+function collectQSE() {
+  function g(id) { var el=document.getElementById(id); return el?el.value.trim():''; }
+  function c(id) { var el=document.getElementById(id); return el?el.checked:false; }
+  function r(name) { var el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:''; }
+  return {
+    nom:g('qse-nom'), prenom:g('qse-prenom'), societe:g('qse-societe'),
+    tel:g('qse-tel'), poste:g('qse-poste'), chantier:g('qse-chantier'),
+    permis:g('qse-permis'), caces:g('qse-caces'), hab:g('qse-hab'),
+    urgence:g('qse-urgence'), obs:g('qse-obs'),
+    restriction:r('med'), sst:r('sst'),
+    visa_emp:g('qse-visa-emp'), date_emp:g('qse-date-emp'),
+    visa_ct:g('qse-visa-ct'), fonc_ct:g('qse-fonc-ct'),
+    motifs:[c('qse-m1'),c('qse-m2'),c('qse-m3'),c('qse-m4'),c('qse-m5'),c('qse-m6')],
+    qualite:[c('qse-q1'),c('qse-q2'),c('qse-q3'),c('qse-q4')],
+    env:[c('qse-e1'),c('qse-e2'),c('qse-e3'),c('qse-e4'),c('qse-e5')],
+    secu:[c('qse-s1'),c('qse-s2'),c('qse-s3'),c('qse-s4'),c('qse-s5'),c('qse-s6'),c('qse-s7'),c('qse-s8'),c('qse-s9')]
+  };
+}
+
+/* ════ RENDER SIGN STEP ════ */
+function renderSignStep(banner) {
+  var body = document.getElementById('sa-body');
+  var btn = document.getElementById('btn-nxt');
+  var lbl = document.getElementById('nxt-lbl');
+  btn.disabled = false;
+  btn.onclick = validate;
+  lbl.textContent = 'Valider et terminer';
+
+  var idHtml = '<div class="s-hd">👤 Identification du collaborateur</div>'
+  + '<div class="f-card"><div class="f-head">Informations</div>'
+  + '<div class="f-row"><label class="f-lbl">Nom & Prénom *</label><input type="text" class="f-inp" id="f-nom" placeholder="Martin Dupont"></div>'
+  + '<div class="f-row"><label class="f-lbl">Société *</label><input type="text" class="f-inp" id="f-soc" placeholder="Guintoli / sous-traitant"></div>'
+  + '<div class="f-row"><label class="f-lbl">Fonction</label><input type="text" class="f-inp" id="f-fn" placeholder="Ouvrier TP, Conducteur d\'engins..."></div>'
+  + '<div class="f-row"><label class="f-lbl">Motif de l\'accueil</label>'
+  + '<select class="f-sel" id="f-motif"><option value="">Sélectionner...</option>'
+  + '<option>Première arrivée sur le chantier</option><option>Reprise après arrêt ≥ 30 jours</option>'
+  + '<option>Stagiaire / Intérimaire</option><option>Personnel d\'appoint</option><option>Sous-traitant / Locatier</option>'
+  + '</select></div></div>';
+
+  var emailHtml = '<div class="email-box">'
+  + '<div class="email-title"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F5C800" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>Envoi du compte rendu</div>'
+  + '<div class="email-sub">Le compte rendu PDF de cet accueil sera envoyé au chef de chantier.</div>'
+  + '<input type="email" class="email-fi" id="email-chef" placeholder="chef.chantier@guintoli.fr">'
+  + '<div class="email-note">Le PDF inclura : fiche QSE complète, résultats du quiz, coordonnées du collaborateur et numéro d\'accueil.</div>'
+  + '</div>';
+
+  var attHtml = '<div class="s-hd">✅ Attestations obligatoires</div>'
+  + '<div class="f-card"><div class="f-head">Engagements</div>'
+  + '<div class="chk-row" onclick="tgl(0)"><div class="chk-box" id="cb0"></div><span class="chk-lbl">J\'ai pris connaissance de l\'ensemble des consignes sécurité de cet accueil.</span></div>'
+  + '<div class="chk-row" onclick="tgl(1)"><div class="chk-box" id="cb1"></div><span class="chk-lbl">Je m\'engage à respecter les règles de sécurité et à signaler tout incident à mon responsable.</span></div>'
+  + '<div class="chk-row" onclick="tgl(2)"><div class="chk-box" id="cb2"></div><span class="chk-lbl">J\'ai été informé(e) de mes droits d\'alerte et de retrait (Code du travail).</span></div>'
+  + '</div>';
+
+  body.innerHTML = banner + renderQSE() + idHtml + emailHtml + attHtml;
+}
+
+/* ════ PDF GENERATION (opens new window) ════ */
+function buildPDF(qd, nom, soc, fn, motif, scArr, id, date, time, emailChef) {
+  function chkRow(val, lbl) {
+    var bg = val ? '#002856' : 'white';
+    var mark = val ? '&#10003;' : '';
+    return '<div style="display:flex;align-items:flex-start;gap:5px;margin-bottom:3px">'
+      + '<div style="width:11px;height:11px;border:1.5px solid #002856;border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;background:'+bg+';color:white;font-size:8px;font-weight:900">'+mark+'</div>'
+      + '<span style="font-size:10px;color:'+(val?'#0A1828':'#7A90B0')+';line-height:1.4">'+lbl+'</span></div>';
+  }
+  var good = scArr.filter(Boolean).length;
+  var total = scArr.length;
+  var pct = total ? Math.round(good/total*100) : 0;
+  var scoreCol = pct>=85?'#18693A':pct>=60?'#C86A00':'#B83025';
+  var mLabels=['Titulaire','Locatier/Intérimaire','Stagiaire','Reprise ≥30j','Personnel appoint','Parrainé'];
+  var qLabels=['Présentation chantier','Vie du chantier','Travaux & procédures','Certification QSE'];
+  var eLabels=['Mesures environnementales','Matériel prévention env.','Urgence environnementale','Stockage & tri déchets','Consignes particulières'];
+  var sLabels=['Accès, circulation','Matériel EPI/EPC','Mesures PPSPS/PDP','Consignes particulières','Contrôle matériel','Secouristes & alertes','Conduite accident','Alcool & drogues','Droits d\'alerte/retrait'];
+
+  var qs = cur.steps[2].qs;
+  var quizRows = '';
+  for(var i=0;i<qs.length;i++){
+    var col = scArr[i] ? '#18693A' : '#B83025';
+    var mark = scArr[i] ? '&#10003;' : '&#10007;';
+    quizRows += '<div style="display:flex;gap:6px;margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid #F2F5FA;align-items:flex-start">'
+      +'<div style="width:15px;height:15px;border-radius:50%;background:'+col+';color:white;font-size:8px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">'+mark+'</div>'
+      +'<div style="font-size:10px;color:#3A4F6E;line-height:1.4"><b style="color:#0A1828">Q'+(i+1)+'</b> — '+qs[i].q.substring(0,90)+(qs[i].q.length>90?'...':'')+'</div></div>';
+  }
+
+  var html = '<!DOCTYPE html><html><head><meta charset="UTF-8">'
+  +'<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;font-size:11px;color:#0A1828;background:white;padding:14px}@media print{body{padding:0}}</style>'
+  +'</head><body>'
+  /* header */
+  +'<div style="display:flex;align-items:center;gap:12px;border-bottom:4px solid #002856;padding-bottom:9px;margin-bottom:10px">'
+  +'<svg width="85" height="22" viewBox="0 0 155 40" fill="none"><rect width="40" height="40" fill="#002856"/><polygon points="0,40 22,40 0,18" fill="#F5C800"/><text x="50" y="28" font-family="Arial,sans-serif" font-weight="900" font-size="24" letter-spacing="2" fill="white">GUINTOLI</text></svg>'
+  +'<div style="flex:1"><div style="font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#002856">Accueil Qualité Sécurité Environnement & Formation à la Sécurité</div>'
+  +'<div style="font-size:9px;color:#7A90B0;margin-top:1px">Conforme à l\'article L.4141-2 du Code du travail — Agence La Chavanne</div></div>'
+  +'<div style="background:#002856;color:#F5C800;font-weight:900;font-size:12px;padding:4px 12px;border-radius:99px;letter-spacing:.08em">N° '+id+'</div>'
+  +'</div>'
+  /* thème + score */
+  +'<div style="display:grid;grid-template-columns:1fr 130px;gap:9px;margin-bottom:9px">'
+  +'<div style="background:#F2F5FA;border-radius:6px;padding:9px 11px">'
+  +'<div style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#7A90B0;margin-bottom:4px">Thématique</div>'
+  +'<div style="font-size:14px;font-weight:700;color:#002856">'+cur.emoji+' '+cur.name+'</div>'
+  +'<div style="font-size:10px;color:#3A4F6E;margin-top:2px">'+date+' à '+time+'</div>'
+  +'</div>'
+  +'<div style="background:#002856;border-radius:6px;padding:9px;text-align:center">'
+  +'<div style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.5);margin-bottom:3px">Score quiz</div>'
+  +'<div style="font-size:30px;font-weight:900;color:#F5C800;line-height:1">'+good+'/'+total+'</div>'
+  +'<div style="font-size:10px;color:rgba(255,255,255,.6)">'+pct+'%</div>'
+  +'</div></div>'
+  /* identité */
+  +'<div style="border:1px solid #E5EAF3;border-radius:6px;overflow:hidden;margin-bottom:8px">'
+  +'<div style="background:#002856;color:white;padding:5px 10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em">Accueilli(e)</div>'
+  +'<div style="padding:8px 10px"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px">'
+  +[['Nom',qd.nom],['Prénom',qd.prenom],['Société',qd.societe],['Téléphone',qd.tel],['Poste',qd.poste],['Chantier',qd.chantier],['Restr. médicale',qd.restriction],['Secouriste',qd.sst],['Permis',qd.permis],['CACES',qd.caces],['Habilitations',qd.hab],['Urgence',qd.urgence]].map(function(p){
+    return '<div><div style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#7A90B0">'+p[0]+'</div>'
+    +'<div style="font-size:11px;border-bottom:1px solid #E5EAF3;padding-bottom:1px;min-height:15px">'+p[1]+'</div></div>';
+  }).join('')
+  +'</div></div></div>'
+  /* motif + qualité */
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">'
+  +'<div style="border:1px solid #E5EAF3;border-radius:6px;overflow:hidden">'
+  +'<div style="background:#3A4F6E;color:white;padding:4px 9px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Motif de l\'accueil</div>'
+  +'<div style="padding:7px 9px">'+mLabels.map(function(l,i){return chkRow(qd.motifs[i],l);}).join('')+'</div></div>'
+  +'<div style="border:1px solid #E5EAF3;border-radius:6px;overflow:hidden">'
+  +'<div style="background:#1A5C38;color:white;padding:4px 9px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Accueil Qualité</div>'
+  +'<div style="padding:7px 9px">'+qLabels.map(function(l,i){return chkRow(qd.qualite[i],l);}).join('')+'</div></div>'
+  +'</div>'
+  /* env + sécu */
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">'
+  +'<div style="border:1px solid #E5EAF3;border-radius:6px;overflow:hidden">'
+  +'<div style="background:#1A5C38;color:white;padding:4px 9px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Accueil Environnement</div>'
+  +'<div style="padding:7px 9px">'+eLabels.map(function(l,i){return chkRow(qd.env[i],l);}).join('')+'</div></div>'
+  +'<div style="border:1px solid #E5EAF3;border-radius:6px;overflow:hidden">'
+  +'<div style="background:#8B1A14;color:white;padding:4px 9px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Accueil Sécurité</div>'
+  +'<div style="padding:7px 9px">'+sLabels.map(function(l,i){return chkRow(qd.secu[i],l);}).join('')+'</div></div>'
+  +'</div>'
+  /* obs */
+  +(qd.obs?'<div style="border:1px solid #E5EAF3;border-radius:6px;overflow:hidden;margin-bottom:8px">'
+  +'<div style="background:#5A3E0A;color:white;padding:4px 9px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Autres observations</div>'
+  +'<div style="padding:7px 9px;font-size:11px;color:#3A4F6E;line-height:1.6">'+qd.obs+'</div></div>':'')
+  /* quiz */
+  +'<div style="border:1px solid #E5EAF3;border-radius:6px;overflow:hidden;margin-bottom:8px">'
+  +'<div style="background:#002856;color:white;padding:4px 9px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Résultats Quiz — '+cur.name+'</div>'
+  +'<div style="padding:7px 9px">'+quizRows+'</div></div>'
+  /* signatures */
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px">'
+  +'<div style="border:1px solid #E5EAF3;border-radius:6px;padding:9px">'
+  +'<div style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#7A90B0;margin-bottom:5px">Visa accueilli(e)</div>'
+  +'<div style="font-size:11px;border-bottom:1px solid #E5EAF3;padding-bottom:1px;min-height:18px">'+(qd.visa_emp||nom)+'</div>'
+  +'<div style="font-size:10px;color:#7A90B0;margin-top:3px">Date : '+(qd.date_emp||date)+'</div>'
+  +'</div>'
+  +'<div style="border:1px solid #E5EAF3;border-radius:6px;padding:9px">'
+  +'<div style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#7A90B0;margin-bottom:5px">Visa accueillant</div>'
+  +'<div style="font-size:11px;border-bottom:1px solid #E5EAF3;padding-bottom:1px;min-height:18px">'+(qd.visa_ct||'')+'</div>'
+  +'<div style="font-size:10px;color:#7A90B0;margin-top:3px">Fonction : '+(qd.fonc_ct||fn||'')+'</div>'
+  +'</div></div>'
+  /* footer */
+  +'<div style="border-top:2px solid #F5C800;padding-top:5px;display:flex;justify-content:space-between">'
+  +'<div style="font-size:8px;color:#7A90B0">NGE/PREV/DQE — Guintoli Agence La Chavanne — Exemplaire à remettre au salarié</div>'
+  +'<div style="font-size:8px;color:#7A90B0">Envoyé à : '+(emailChef||'—')+'</div>'
+  +'<div style="font-size:8px;color:#7A90B0">'+date+'</div>'
+  +'</div>'
+  +'</body></html>';
+  return html;
+}
+
+function openPDF(qd, nom, soc, fn, motif, scArr, id, date, time, emailChef) {
+  var html = buildPDF(qd, nom, soc, fn, motif, scArr, id, date, time, emailChef);
+  var w = window.open('', '_blank');
+  if(w){ w.document.write(html); w.document.write('<scr'+'ipt>window.onload=function(){window.print()}<\/scr'+'ipt>'); w.document.close(); }
+  else { alert('Autorisez les popups pour imprimer le PDF.'); }
+}
+
+function showSendConfirm(emailChef, id) {
+  var el = document.getElementById('send-ok');
+  if(el){
+    el.innerHTML = '✅ Compte rendu envoyé à <strong>'+emailChef+'</strong><br>N° d\'accueil : '+id;
+    el.classList.add('show');
+  }
+}
+
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Done"
